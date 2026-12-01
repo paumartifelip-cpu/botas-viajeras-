@@ -3,6 +3,7 @@
   <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/media.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/paises-visitados.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/kirguistan.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/iran.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/turquia.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -27,4 +28,8 @@
   <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/costa-rica.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/panama.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/estados-unidos.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/uzbekistan.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/kazajistan.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/argentina.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paumartifelip-cpu.github.io/botas-viajeras-/blog/reino-unido.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

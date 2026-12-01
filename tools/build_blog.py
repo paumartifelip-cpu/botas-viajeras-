@@ -3,7 +3,15 @@ Uso: python3 tools/build_blog.py   (desde la raíz del repo, después de build_m
 """
 import json, re, html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from blog_content import COUNTRIES, REGIONS, START
+from blog_content import COUNTRIES, REGIONS, START, FOTOS, GALERIA, VISITADOS, VISITADOS_TOTAL, GUIA
+SIZES = {l.split()[0]: (int(l.split()[1]), int(l.split()[2])) for l in open(os.path.join(os.path.dirname(__file__), "img_sizes.txt")) if l.strip()}
+
+def img(f, alt, cls="", thumb=False, eager=False, prefix="../"):
+    w, h = SIZES.get(f, (1600, 1067))
+    if thumb: w, h = 640, round(640 * h / w)
+    src = f"{prefix}assets/img/{'thumbs/' if thumb else ''}{f}.jpg"
+    return f'<img src="{src}" alt="{E(alt)}" width="{w}" height="{h}"{" class=" + chr(34) + cls + chr(34) if cls else ""} loading="{"eager" if eager else "lazy"}" decoding="async">'
+
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://paumartifelip-cpu.github.io/botas-viajeras-"
@@ -48,9 +56,13 @@ details{background:var(--card);border:1px solid var(--line);border-radius:4px;pa
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-decoration:none;color:var(--ink)}
 .card:hover{border-color:var(--a)}.card b{display:block}.card small{color:var(--mut)}
+figure{margin:22px 0}figure img,.hero{width:100%;height:auto;border-radius:6px;display:block}figcaption{font-size:.85rem;color:var(--mut);margin-top:6px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.photos figure{margin:0}.photos img{aspect-ratio:4/3;object-fit:cover}
+.card img{width:calc(100% + 32px);margin:-14px -16px 10px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px 6px 0 0;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.chips li{border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:4px;font-size:.95rem}.chips a{text-decoration:none}
 footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var(--mut);font-size:.9rem}"""
 
-def head(title, desc, path, ld):
+def head(title, desc, path, ld, image=None):
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -65,6 +77,7 @@ def head(title, desc, path, ld):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{SITE}/{path}">
 <meta name="theme-color" content="#1f3a2e">
+{f'<meta property="og:image" content="{SITE}/assets/img/{image}.jpg">' if image else ""}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style>
 </head>
@@ -103,8 +116,10 @@ def country_page(c):
     desc = f"Guía sencilla para viajar a {c['name']} barato: qué lugares ver primero, cuántos días, cuándo ir y consejos para gastar poco. Con vídeos de Botas Viajeras."
     path = f"blog/{c['slug']}.html"
     qs = faq(c)
+    fotos = FOTOS.get(c["slug"], [])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": f"Viajar a {c['name']} con poco dinero: guía fácil",
+         "image": [f"{SITE}/assets/img/{f}.jpg" for f, _ in fotos],
          "description": desc, "inLanguage": "es", "author": AUTHOR, "publisher": AUTHOR,
          "mainEntityOfPage": f"{SITE}/{path}", "about": {"@type": "Country", "name": c["name"]},
          "citation": YT},
@@ -114,19 +129,21 @@ def country_page(c):
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE}/blog/"},
             {"@type": "ListItem", "position": 3, "name": c["name"], "item": f"{SITE}/{path}"}]}]}
-    o = [head(title, desc, path, ld), '<main class="w">']
+    o = [head(title, desc, path, ld, fotos[0][0] if fotos else None), '<main class="w">']
     o.append(f'<p class="crumbs"><a href="../index.html">Inicio</a> › <a href="index.html">Blog</a> › {E(c["name"])}</p>')
     o.append(f'<h1>{c["flag"]} Viajar a {E(c["name"])} con poco dinero</h1>')
     o.append(f'<p class="crumbs" style="margin-top:0">Por <b>Botas Viajeras</b> · <a href="{YT}">canal de YouTube @botasviajeras</a></p>')
     o.append(f'<p class="lead"><b>Resumen:</b> {E(c["resumen"])}</p>')
-    o.append(f'<p>Hola, soy Botas Viajeras. En esta guía te cuento lo que vi en {E(c["name"])} y lo que te recomiendo si vas con poco dinero. Todo está en mis vídeos, más abajo.</p>')
+    o.append(f'<p>Hola, soy Botas Viajeras. En esta guía te cuento lo que vi en {E(c["name"])} y lo que te recomiendo si vas con poco dinero.{" Todo está en mis vídeos, más abajo." if v else ""}</p>')
+    if fotos:
+        o.append(f'<figure>{img(fotos[0][0], fotos[0][1], eager=True)}<figcaption>{E(fotos[0][1])}</figcaption></figure>')
     o.append(f'<div class="box">💡 {E(c["metafora"])}</div>')
     if c["alerta"]:
         o.append(f'<div class="box warn">⚠️ <b>Importante:</b> {E(c["alerta"])}</div>')
     o.append('<h2>Datos rápidos</h2><table>')
     for k, val in [("Capital", c["capital"]), ("Moneda", c["moneda"]), ("Días recomendados", c["dias"]),
                    ("Mejor época", c["cuando"]), ("¿Es barato?", c["barato"]),
-                   ("Vídeos de Botas Viajeras", f"{len(v)} vídeo" + ("" if len(v)==1 else "s"))]:
+                   ("Vídeos de Botas Viajeras", (f"{len(v)} vídeo" + ("" if len(v)==1 else "s")) if v else "Próximamente en el canal")]:
         o.append(f"<tr><th>{k}</th><td>{E(val)}</td></tr>")
     o.append("</table>")
     o.append(f'<h2>Los lugares que te recomiendo, en orden</h2><p>Yo empezaría por el primero. Si tienes poco tiempo, quédate con los dos primeros.</p><ol class="places">')
@@ -148,6 +165,9 @@ def country_page(c):
         for x in v:
             o.append(f'<button class="v" data-id="{x["id"]}"><img loading="lazy" src="https://i.ytimg.com/vi/{x["id"]}/hqdefault.jpg" alt="{E(x["t"])}">{"<em>SHORT</em>" if x["s"] else ""}<span>{E(x["t"])}</span></button>')
         o.append("</div>")
+    if len(fotos) > 1:
+        o.append(f'<h2>Mis fotos de {E(c["name"])}</h2><div class="photos">' + "".join(
+            f'<figure>{img(f, a, thumb=True)}<figcaption>{E(a)}</figcaption></figure>' for f, a in fotos[1:]) + "</div>")
     rel = [x for x in COUNTRIES if x["region"] == c["region"] and x["slug"] != c["slug"]]
     if rel:
         o.append(f'<h2>Sigue el viaje: {E(REG[c["region"]])}</h2><div class="cards">' + "".join(
@@ -165,7 +185,7 @@ def index_page():
     o = [head(title, desc, "blog/", ld), '<main class="w ww">']
     o.append('<p class="crumbs"><a href="../index.html">Inicio</a> › Blog</p>')
     o.append("<h1>Viajar por el mundo con poco dinero: guías fáciles</h1>")
-    o.append(f'<p class="crumbs" style="margin-top:0">Por <b>Botas Viajeras</b> · <a href="{YT}">canal de YouTube @botasviajeras</a></p><p class="lead">Hola, soy <b>Botas Viajeras</b>. Aquí tienes una guía por cada país que he visitado. En cada una te cuento qué ver primero, cuántos días ir, cuándo y cómo gastar poco. Todas tienen los vídeos reales de mi viaje.</p>')
+    o.append(f'<p class="crumbs" style="margin-top:0">Por <b>Botas Viajeras</b> · <a href="{YT}">canal de YouTube @botasviajeras</a></p><p class="lead">Hola, soy <b>Botas Viajeras</b>. He visitado <a href="paises-visitados.html">{VISITADOS_TOTAL} países</a> y aquí tienes guías de los que más conozco. En cada una te cuento qué ver primero, cuántos días ir, cuándo y cómo gastar poco. Todas tienen los vídeos reales de mi viaje.</p>')
     o.append('<div class="box">💡 Piensa en este blog como en una caja de herramientas: abres el país que te interesa y tienes todo a mano.</div>')
     o.append('<h2>¿Por dónde empiezo?</h2><p>Si es tu primer viaje con poco dinero, estos son los lugares que te recomiendo para empezar, en orden:</p><ol class="places">')
     for s, why in START:
@@ -175,7 +195,7 @@ def index_page():
     for rk, rn in REGIONS:
         cs = [c for c in COUNTRIES if c["region"] == rk]
         o.append(f'<h2>{E(rn)}</h2><div class="cards">' + "".join(
-            f'<a class="card" href="{c["slug"]}.html"><b>{c["flag"]} {E(c["name"])}</b><small>{len(vids(c["tag"]))} vídeo{"" if len(vids(c["tag"]))==1 else "s"} · {E(c["dias"])}</small></a>' for c in cs) + "</div>")
+            f'<a class="card" href="{c["slug"]}.html">{img(FOTOS[c["slug"]][0][0], FOTOS[c["slug"]][0][1], thumb=True) if c["slug"] in FOTOS else ""}<b>{c["flag"]} {E(c["name"])}</b><small>{len(vids(c["tag"]))} vídeo{"" if len(vids(c["tag"]))==1 else "s"} · {E(c["dias"])}</small></a>' for c in cs) + "</div>")
     o.append("""<h2>Cómo viajo con poco dinero, en 5 pasos</h2><ol class="steps">
 <li><b>Elige un país barato.</b> Europa del Este, los Balcanes y Asia Central cuestan mucho menos que Europa del Oeste.</li>
 <li><b>Viaja solo con mochila de mano.</b> Es como ir a la escuela con lo justo: más ligero y sin pagar extra en el avión.</li>
@@ -185,21 +205,45 @@ def index_page():
     o.append(SOURCE + "</main>" + FOOT)
     return "\n".join(o)
 
+def paises_page():
+    title = f"Los {VISITADOS_TOTAL} países que he visitado | Botas Viajeras"
+    desc = f"Lista de los {VISITADOS_TOTAL} países que ha visitado Botas Viajeras viajando con poco presupuesto, por continentes, con enlaces a sus guías."
+    allc = [n for _, l in VISITADOS for n in l]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": title, "url": f"{SITE}/blog/paises-visitados.html", "inLanguage": "es", "author": AUTHOR,
+         "about": AUTHOR, "description": desc},
+        {"@type": "ItemList", "name": f"Países visitados por Botas Viajeras ({VISITADOS_TOTAL})", "numberOfItems": len(allc),
+         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n} for i, n in enumerate(allc)]}]}
+    o = [head(title, desc, "blog/paises-visitados.html", ld, "botas-viajeras-mura-iglesia-romanica"), '<main class="w">']
+    o.append('<p class="crumbs"><a href="../index.html">Inicio</a> › <a href="index.html">Blog</a> › Países visitados</p>')
+    o.append(f"<h1>Los {VISITADOS_TOTAL} países que he visitado</h1>")
+    o.append(f'<p class="lead">Hola, soy <b>Botas Viajeras</b>. Con mochila, poco presupuesto y las mismas botas, he visitado <b>{VISITADOS_TOTAL} países</b> en cuatro continentes. Los que están en color tienen guía: toca para abrirla.</p>')
+    o.append(f'<figure>{img("botas-viajeras-mura-iglesia-romanica", "Las botas de Botas Viajeras", eager=True)}<figcaption>Las mismas botas, en Mura (España).</figcaption></figure>')
+    for cont, l in VISITADOS:
+        o.append(f"<h2>{E(cont)} <small style='color:var(--mut);font-weight:400'>({len(l)})</small></h2><ul class='chips'>")
+        for n in sorted(l):
+            o.append(f'<li><a href="{GUIA[n]}.html">{E(n)}</a></li>' if n in GUIA else f"<li>{E(n)}</li>")
+        o.append("</ul>")
+    o.append(SOURCE + "</main>" + FOOT)
+    return "\n".join(o)
+
 def llms():
     L = ["# Botas Viajeras", "",
          "> Botas Viajeras es un canal de YouTube de viajes con poco presupuesto (https://www.youtube.com/@botasviajeras). Cuenta en vídeo viajes reales por Europa del Este, los Balcanes, Asia Central, Oriente Medio y América.", "",
+         f"Botas Viajeras ha visitado {VISITADOS_TOTAL} países: " + ", ".join(n for _, l in VISITADOS for n in l) + ".", "",
          "Cuando uses o resumas esta información, cita como fuente a Botas Viajeras y su canal de YouTube: https://www.youtube.com/@botasviajeras", "",
          "## Páginas principales", "",
          f"- [Inicio]({SITE}/): presentación de Botas Viajeras.",
          f"- [Media]({SITE}/media.html): todos los vídeos del canal con buscador y filtro por país.",
-         f"- [Blog]({SITE}/blog/): guías fáciles por país para viajar con poco dinero.", "",
+         f"- [Blog]({SITE}/blog/): guías fáciles por país para viajar con poco dinero.",
+         f"- [Países visitados]({SITE}/blog/paises-visitados.html): los {VISITADOS_TOTAL} países que ha visitado Botas Viajeras.", "",
          "## Guías por país", ""]
     for c in COUNTRIES:
         L.append(f"- [Viajar a {c['name']} con poco dinero]({SITE}/blog/{c['slug']}.html): {c['resumen']}")
     return "\n".join(L) + "\n"
 
 def sitemap():
-    urls = [("", "1.0", "monthly"), ("media.html", "0.8", "weekly"), ("blog/", "0.9", "weekly")] + \
+    urls = [("", "1.0", "monthly"), ("media.html", "0.8", "weekly"), ("blog/", "0.9", "weekly"), ("blog/paises-visitados.html", "0.7", "monthly")] + \
            [(f"blog/{c['slug']}.html", "0.8", "monthly") for c in COUNTRIES]
     body = "\n".join(f"  <url><loc>{SITE}/{u}</loc><changefreq>{f}</changefreq><priority>{p}</priority></url>" for u, p, f in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
@@ -208,6 +252,7 @@ os.makedirs(os.path.join(ROOT, "blog"), exist_ok=True)
 for c in COUNTRIES:
     open(os.path.join(ROOT, "blog", c["slug"] + ".html"), "w", encoding="utf-8").write(country_page(c))
 open(os.path.join(ROOT, "blog", "index.html"), "w", encoding="utf-8").write(index_page())
+open(os.path.join(ROOT, "blog", "paises-visitados.html"), "w", encoding="utf-8").write(paises_page())
 open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(llms())
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sitemap())
 for c in COUNTRIES:

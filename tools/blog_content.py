@@ -293,3 +293,108 @@ COUNTRIES = [
             "Revisa los requisitos de entrada (visa o ESTA) según tu pasaporte."],
   alerta=None),
 ]
+
+# ---- Fotos (assets/img/<archivo>.jpg) y guías creadas a partir de las fotos ----
+FOTOS = {
+ "iran": [("iran-yazd-mezquita-jameh", "Mezquita Jameh de Yazd, en Irán")],
+ "kirguistan": [("kirguistan-lago-kol-suu-botas-viajeras", "Botas Viajeras en el lago Kol-Suu, Kirguistán")],
+ "albania": [("albania-alpes-albaneses", "Montañas de los Alpes albaneses")],
+ "espana": [("botas-viajeras-mura-iglesia-romanica", "Las botas de Botas Viajeras frente a la iglesia románica de Mura"),
+            ("espana-mura-gigantes-festa-major-botas-viajeras", "Los gigantes de la Fiesta Mayor de Mura"),
+            ("botas-viajeras-malaga-teatro-romano", "Las botas de Botas Viajeras en el Teatro Romano de Málaga")],
+ "uzbekistan": [("uzbekistan-samarcanda-shah-i-zinda-botas-viajeras", "Botas Viajeras en Shah-i-Zinda, Samarcanda"),
+                ("uzbekistan-samarcanda-shah-i-zinda", "Mausoleo de Shah-i-Zinda, en Samarcanda"),
+                ("uzbekistan-samarcanda-shah-i-zinda-vestido", "Mosaicos azules de Shah-i-Zinda, Samarcanda"),
+                ("uzbekistan-bujara-minarete-kalon", "Minarete y mezquita Kalon, en Bujará"),
+                ("uzbekistan-bujara-mezquita-kalon", "Mezquita Kalon, en Bujará"),
+                ("uzbekistan-bujara-ark-botas-viajeras", "Botas Viajeras frente a la fortaleza del Ark, en Bujará"),
+                ("uzbekistan-taskent-hazrati-imam-botas-viajeras", "Botas Viajeras en el complejo Hazrati Imam, Taskent"),
+                ("uzbekistan-noche", "Uzbekistán de noche")],
+ "kazajistan": [("kazajistan-turkestan-mausoleo-yasawi-botas-viajeras", "Botas Viajeras frente al Mausoleo de Joja Ahmed Yasawi, Turkestán"),
+                ("kazajistan-turkestan-botas-viajeras", "Paseando por Turkestán")],
+ "argentina": [("argentina-iguazu-botas-viajeras", "Botas Viajeras en las Cataratas del Iguazú"),
+               ("argentina-cataratas-iguazu", "Cataratas del Iguazú"),
+               ("argentina-buenos-aires-planetario-botas-viajeras", "Botas Viajeras en el Planetario de Buenos Aires"),
+               ("argentina-buenos-aires-la-boca-bombonera", "La Bombonera y un mural de Maradona en La Boca, Buenos Aires")],
+ "reino-unido": [("reino-unido-york-botas-viajeras", "Botas Viajeras en York, Inglaterra"),
+                 ("botas-viajeras-york-murallas", "Las botas de Botas Viajeras frente a Bootham Bar y la catedral de York"),
+                 ("reino-unido-hebden-bridge-canal", "Canal con barcos-casa en Hebden Bridge, Inglaterra")],
+}
+
+for _c in COUNTRIES:
+    if _c["slug"] == "espana":
+        _c["lugares"].insert(3, ("Málaga", "Ciudad del sur con un teatro romano en pleno centro."))
+        _c["resumen"] = _c["resumen"].replace("y Gijón, en Asturias.", "Gijón, en Asturias, y Málaga.")
+
+COUNTRIES += [
+ dict(slug="uzbekistan", tag="Uzbekistán", name="Uzbekistán", flag="🇺🇿", region="asia",
+  capital="Taskent", moneda="Som uzbeko", dias="7 a 10 días", cuando="Primavera y otoño (el verano es muy caluroso)",
+  metafora="Uzbekistán es como entrar en un cuento de Las mil y una noches: cúpulas azules, mosaicos y ciudades de la Ruta de la Seda.",
+  resumen="Uzbekistán está en el corazón de la antigua Ruta de la Seda. Botas Viajeras recorrió Samarcanda (la avenida de mausoleos Shah-i-Zinda), Bujará (la mezquita y el minarete Kalon y la fortaleza del Ark) y Taskent (el complejo Hazrati Imam).",
+  barato="Sí, es de los destinos más accesibles de Asia Central, sobre todo en comida y transporte.",
+  lugares=[("Samarcanda","La joya de la Ruta de la Seda. No te pierdas Shah-i-Zinda, una calle entera de mausoleos de mosaico azul."),
+           ("Bujará","Ciudad antigua para recorrer a pie: el minarete y la mezquita Kalon y la fortaleza del Ark."),
+           ("Taskent","La capital, con el complejo Hazrati Imam y mucha vida moderna.")],
+  consejos=["Entre Taskent, Samarcanda y Bujará hay trenes rápidos: compra los billetes con tiempo porque se llenan.",
+            "En mezquitas y mausoleos, viste con hombros y rodillas cubiertos y lleva un pañuelo para cubrirte el cabello si hace falta.",
+            "Recorre las ciudades antiguas al atardecer: hace menos calor y la luz sobre los mosaicos es preciosa.",
+            "Revisa si necesitas visa según tu pasaporte."],
+  alerta=None),
+ dict(slug="kazajistan", tag="Kazajistán", name="Kazajistán", flag="🇰🇿", region="asia",
+  capital="Astaná", moneda="Tenge kazajo", dias="1 a 2 días en Turkestán", cuando="Primavera y otoño",
+  metafora="Turkestán es como un faro en la estepa: una cúpula turquesa enorme que se ve desde lejos.",
+  resumen="En Kazajistán, Botas Viajeras visitó Turkestán y su Mausoleo de Joja Ahmed Yasawi, uno de los monumentos más importantes de Asia Central.",
+  barato="Precios medios para Asia Central. Turkestán se recorre a pie.",
+  lugares=[("Mausoleo de Joja Ahmed Yasawi","Una cúpula turquesa gigante, Patrimonio de la Humanidad."),
+           ("Turkestán","Ciudad renovada, con plazas amplias y edificios nuevos alrededor del mausoleo.")],
+  consejos=["Combínalo con Uzbekistán: Turkestán queda en la ruta hacia Taskent.",
+            "Para entrar al mausoleo, viste con respeto y lleva un pañuelo."],
+  alerta=None),
+ dict(slug="argentina", tag="Argentina", name="Argentina", flag="🇦🇷", region="america",
+  capital="Buenos Aires", moneda="Peso argentino", dias="10 a 14 días", cuando="Primavera u otoño (las cataratas se pueden ver todo el año)",
+  metafora="Las Cataratas del Iguazú son como si el río entero decidiera saltar al vacío a la vez.",
+  resumen="En Argentina, Botas Viajeras visitó Buenos Aires (el Planetario, el barrio de La Boca y la Bombonera) y las Cataratas del Iguazú.",
+  barato="Depende mucho del tipo de cambio del momento: revisa cómo está antes de viajar.",
+  lugares=[("Cataratas del Iguazú","Uno de los paisajes más impresionantes de Sudamérica."),
+           ("La Boca (Buenos Aires)","Barrio de colores, murales de Maradona y el estadio de Boca Juniors, la Bombonera."),
+           ("Planetario Galileo Galilei (Buenos Aires)","Un edificio con forma de nave espacial en medio del parque de Palermo.")],
+  consejos=["En Buenos Aires, muévete en metro (subte) y colectivos con la tarjeta SUBE.",
+            "En Iguazú dedica un día entero: las pasarelas son largas.",
+            "Lleva ropa que se pueda mojar en las cataratas."],
+  alerta=None),
+ dict(slug="reino-unido", tag="Reino Unido", name="Reino Unido (Inglaterra)", flag="🇬🇧", region="oeste",
+  capital="Londres", moneda="Libra esterlina", dias="2 a 3 días en York", cuando="De mayo a septiembre",
+  metafora="York es como una ciudad dentro de un castillo: murallas antiguas que todavía puedes recorrer caminando.",
+  resumen="En Inglaterra, Botas Viajeras visitó York (sus murallas, la puerta de Bootham Bar y la catedral) y Hebden Bridge, un pueblo con un canal lleno de barcos-casa de colores.",
+  barato="No es un destino barato, pero muchas cosas para ver en York son gratis.",
+  lugares=[("York","Murallas medievales, la catedral (York Minster) y calles antiguas."),
+           ("Hebden Bridge","Pueblo junto a un canal con barcos-casa de colores.")],
+  consejos=["Camina por las murallas de York: es gratis y tienes las mejores vistas.",
+            "Compra los trenes con antelación: en el Reino Unido el precio sube mucho a última hora.",
+            "Lleva siempre un impermeable."],
+  alerta=None),
+]
+
+GALERIA = ["botas-viajeras-mura-iglesia-romanica", "kirguistan-lago-kol-suu-botas-viajeras", "uzbekistan-samarcanda-shah-i-zinda-botas-viajeras",
+           "argentina-iguazu-botas-viajeras", "iran-yazd-mezquita-jameh", "botas-viajeras-york-murallas",
+           "uzbekistan-bujara-minarete-kalon", "albania-alpes-albaneses", "desierto-dunas", "glaciar",
+           "argentina-buenos-aires-la-boca-bombonera", "botas-viajeras-malaga-teatro-romano"]
+
+# Países visitados según la lista de Botas Viajeras (titulada "62 países").
+VISITADOS_TOTAL = 62
+VISITADOS = [
+ ("Europa", ["Alemania","Andorra","Austria","Bélgica","Bosnia y Herzegovina","Bulgaria","Ciudad del Vaticano","Croacia","Dinamarca",
+  "Eslovaquia","Eslovenia","España","Estonia","Finlandia","Francia","Hungría","Inglaterra","Islandia","Islas Feroe","Italia","Kosovo",
+  "Letonia","Lituania","Luxemburgo","Macedonia del Norte","Moldavia","Montenegro","Noruega","Países Bajos","Polonia","República Checa",
+  "Rumanía","Rusia","Serbia","Suecia","Suiza","Ucrania","Albania"]),
+ ("Asia y Oriente Medio", ["Azerbaiyán","Camboya","Irán","Kazajistán","Kirguistán","Laos","Malasia","Tailandia","Turquía","Uzbekistán","Vietnam"]),
+ ("África", ["Marruecos"]),
+ ("América", ["Argentina","Brasil","Canadá","Colombia","Costa Rica","Estados Unidos","Islas Caimán","Jamaica","México","Panamá","Paraguay","Uruguay"]),
+]
+# Nombre en la lista -> slug de la guía
+GUIA = {"Bosnia y Herzegovina":"bosnia","Bulgaria":"bulgaria","Croacia":"croacia","Eslovenia":"eslovenia","España":"espana",
+ "Hungría":"hungria","Inglaterra":"reino-unido","Islas Feroe":"islas-feroe","Kosovo":"kosovo","Letonia":"letonia",
+ "Macedonia del Norte":"macedonia-del-norte","Moldavia":"moldavia","Montenegro":"montenegro","Países Bajos":"paises-bajos",
+ "Rumanía":"rumania","Serbia":"serbia","Ucrania":"ucrania","Albania":"albania","Irán":"iran","Kazajistán":"kazajistan",
+ "Kirguistán":"kirguistan","Turquía":"turquia","Uzbekistán":"uzbekistan","Argentina":"argentina","Costa Rica":"costa-rica",
+ "Estados Unidos":"estados-unidos","México":"mexico","Panamá":"panama"}
