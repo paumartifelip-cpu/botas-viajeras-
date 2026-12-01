@@ -54,11 +54,12 @@ details{background:var(--card);border:1px solid var(--line);border-radius:4px;pa
 .player{aspect-ratio:16/9;width:100%;border:0;border-radius:6px;background:#000;display:none;margin-bottom:14px}
 .src{border:1px solid var(--line);background:var(--card);padding:16px 18px;border-radius:6px;margin-top:40px;font-size:.95rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.card .ph{aspect-ratio:16/9;background:var(--soft);overflow:hidden}.card .ph img{width:100%;max-width:none;height:100%;object-fit:cover;display:block}
+.card .tx{padding:12px 14px 14px}
 .card:hover{border-color:var(--a)}.card b{display:block}.card small{color:var(--mut)}
 figure{margin:22px 0}figure img,.hero{width:100%;height:auto;border-radius:6px;display:block}figcaption{font-size:.85rem;color:var(--mut);margin-top:6px}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.photos figure{margin:0}.photos img{aspect-ratio:4/3;object-fit:cover}
-.card img{width:calc(100% + 32px);margin:-14px -16px 10px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px 6px 0 0;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.chips li{border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:4px;font-size:.95rem}.chips a{text-decoration:none}
 footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var(--mut);font-size:.9rem}
 .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:40px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font-size:1.25rem;cursor:pointer;padding:0}
@@ -77,7 +78,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}main,section,footer{overfl
  th,td{padding:8px 6px}th{width:42%}
  .photos{grid-template-columns:1fr 1fr;gap:8px}.photos figcaption{font-size:.75rem}
  .grid{grid-template-columns:1fr}
- .cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.card img{width:calc(100% + 24px);margin:-12px -12px 8px}.card b{font-size:.95rem}
+ .cards{grid-template-columns:1fr 1fr;gap:8px}.card .tx{padding:9px 10px 11px}.card b{font-size:.95rem}.card small{font-size:.82rem;line-height:1.35;display:block;margin-top:2px}
  .chips li{font-size:.9rem}
 }
 @media(max-width:360px){.cards,.photos{grid-template-columns:1fr}}
@@ -123,6 +124,22 @@ var p=document.getElementById('p');document.querySelectorAll('.v').forEach(funct
 p.style.display='block';p.className='player'+(b.dataset.s==='1'?' short':'');p.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';p.scrollIntoView({behavior:'smooth',block:'center'})})});</script>
 <script>(function(){var h=document.querySelector('header'),b=h&&h.querySelector('.menu-btn');if(!b)return;b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'});h.querySelectorAll('nav>div a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='☰'})})})();</script>
 </body></html>"""
+
+def card(c, extra=""):
+    v = vids(c["tag"])
+    if c["slug"] in FOTOS:
+        f, a = FOTOS[c["slug"]][0]
+        pic = img(f, a, thumb=True)
+    elif v:
+        x = next((y for y in v if y["id"] == c.get("portada")), None) or next((y for y in v if not y["s"]), v[0])
+        thumb = "oardefault" if x["s"] else "hqdefault"
+        pos = ' style="object-position:center 35%"' if x["s"] else ""
+        pic = f'<img src="https://i.ytimg.com/vi/{x["id"]}/{thumb}.jpg" alt="{E(c["name"])}: {E(x["t"])}" width="480" height="270" loading="lazy" decoding="async"{pos}>'
+    else:
+        pic = ""
+    n = len(v)
+    info = (f"{n} vídeo{'' if n == 1 else 's'}" if n else "Fotos y guía") + " · " + c["dias"]
+    return f'<a class="card" href="{c["slug"]}.html"><div class="ph">{pic}</div><div class="tx"><b>{c["flag"]} {E(c["name"])}</b><small>{E(info)}</small></div></a>'
 
 def faq(c):
     q = [(f"¿Es barato viajar a {c['name']}?", c["barato"]),
@@ -197,7 +214,7 @@ def country_page(c):
     rel = [x for x in COUNTRIES if x["region"] == c["region"] and x["slug"] != c["slug"]]
     if rel:
         o.append(f'<h2>Sigue el viaje: {E(REG[c["region"]])}</h2><div class="cards">' + "".join(
-            f'<a class="card" href="{x["slug"]}.html"><b>{x["flag"]} {E(x["name"])}</b><small>{E(x["dias"])}</small></a>' for x in rel) + "</div>")
+            card(x) for x in rel) + "</div>")
     o.append(SOURCE + "</main>" + FOOT)
     return "\n".join(o)
 
@@ -221,7 +238,7 @@ def index_page():
     for rk, rn in REGIONS:
         cs = [c for c in COUNTRIES if c["region"] == rk]
         o.append(f'<h2>{E(rn)}</h2><div class="cards">' + "".join(
-            f'<a class="card" href="{c["slug"]}.html">{img(FOTOS[c["slug"]][0][0], FOTOS[c["slug"]][0][1], thumb=True) if c["slug"] in FOTOS else ""}<b>{c["flag"]} {E(c["name"])}</b><small>{len(vids(c["tag"]))} vídeo{"" if len(vids(c["tag"]))==1 else "s"} · {E(c["dias"])}</small></a>' for c in cs) + "</div>")
+            card(c) for c in cs) + "</div>")
     o.append("""<h2>Cómo viajo con poco dinero, en 5 pasos</h2><ol class="steps">
 <li><b>Elige un país barato.</b> Europa del Este, los Balcanes y Asia Central cuestan mucho menos que Europa del Oeste.</li>
 <li><b>Viaja solo con mochila de mano.</b> Es como ir a la escuela con lo justo: más ligero y sin pagar extra en el avión.</li>

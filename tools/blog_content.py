@@ -398,3 +398,7 @@ GUIA = {"Bosnia y Herzegovina":"bosnia","Bulgaria":"bulgaria","Croacia":"croacia
  "Rumanía":"rumania","Serbia":"serbia","Ucrania":"ucrania","Albania":"albania","Irán":"iran","Kazajistán":"kazajistan",
  "Kirguistán":"kirguistan","Turquía":"turquia","Uzbekistán":"uzbekistan","Argentina":"argentina","Costa Rica":"costa-rica",
  "Estados Unidos":"estados-unidos","México":"mexico","Panamá":"panama"}
+
+# Vídeo de portada para las tarjetas de países sin foto propia
+for _c in COUNTRIES:
+    _c["portada"] = {"panama": "JOD33gtbJ0Q", "costa-rica": "eIqBIxjHJmY"}.get(_c["slug"])
