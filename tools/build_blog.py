@@ -83,7 +83,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}main,section,footer{overfl
 @media(max-width:360px){.cards,.photos{grid-template-columns:1fr}}
 summary{padding:8px 0;min-height:24px;line-height:1.4}
 nav b a{display:inline-block;padding:10px 0}
-.src a,footer a{display:inline-block;padding:6px 0}"""
+.src{line-height:1.9}.src a{overflow-wrap:anywhere}footer a{display:inline-block;padding:6px 0}"""
 
 def head(title, desc, path, ld, image=None):
     return f"""<!doctype html>
