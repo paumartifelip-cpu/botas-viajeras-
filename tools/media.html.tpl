@@ -39,7 +39,7 @@ button.on small{color:#fff}
 .v{all:unset;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
 .v:hover,.v:focus-visible{border-color:var(--a)}
 .v img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
-.v .sh{position:absolute;top:8px;left:8px;background:#e11;color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px}
+.v .sh{position:absolute;top:8px;left:8px;background:#e11;color:#fff;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px}
 .v span.t{display:block;padding:10px 12px 4px;font-size:.92rem;line-height:1.35}
 .v span.c{display:block;padding:0 12px 10px;font-size:.8rem;color:var(--mut)}
 .empty{padding:40px 0;color:var(--mut);text-align:center}
@@ -68,6 +68,10 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}main,section,footer{overfl
  .grid{grid-template-columns:1fr;gap:14px}
  .btn{display:block;text-align:center}
 }
+
+summary{padding:8px 0;min-height:24px;line-height:1.4}
+nav b a{display:inline-block;padding:10px 0}
+.src a,footer a{display:inline-block;padding:6px 0}
 </style>
 </head>
 <body>
