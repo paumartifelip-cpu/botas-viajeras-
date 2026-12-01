@@ -4,6 +4,12 @@ Uso: python3 tools/build_blog.py   (desde la raíz del repo, después de build_m
 import json, re, html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from blog_content import COUNTRIES, REGIONS, START, FOTOS, GALERIA, VISITADOS, VISITADOS_TOTAL, GUIA
+_tp = os.path.join(os.path.dirname(__file__), "trucos.json")
+TRUCOS = json.load(open(_tp, encoding="utf-8")) if os.path.exists(_tp) else {}
+from urllib.parse import urlparse
+def dom(u):
+    d = urlparse(u).netloc.lower()
+    return d[4:] if d.startswith("www.") else d
 SIZES = {l.split()[0]: (int(l.split()[1]), int(l.split()[2])) for l in open(os.path.join(os.path.dirname(__file__), "img_sizes.txt")) if l.strip()}
 
 def img(f, alt, cls="", thumb=False, eager=False, prefix="../"):
@@ -83,6 +89,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}main,section,footer{overfl
 }
 @media(max-width:360px){.cards,.photos{grid-template-columns:1fr}}
 .player.short{aspect-ratio:9/16;width:auto;height:min(78vh,150vw);max-width:100%;margin-left:auto;margin-right:auto}
+ol.tips li{margin-bottom:14px}.tips .fx{display:block;font-size:.82rem;color:var(--mut);margin-top:3px;overflow-wrap:anywhere}.tips .fx a{color:var(--mut);display:inline-block;padding:4px 0}
 summary{padding:8px 0;min-height:24px;line-height:1.4}
 nav b a{display:inline-block;padding:10px 0}
 .src{line-height:1.9}.src a{overflow-wrap:anywhere}footer a{display:inline-block;padding:6px 0}"""
@@ -165,7 +172,7 @@ def country_page(c):
          "image": [f"{SITE}/assets/img/{f}.jpg" for f, _ in fotos],
          "description": desc, "inLanguage": "es", "author": AUTHOR, "publisher": AUTHOR,
          "mainEntityOfPage": f"{SITE}/{path}", "about": {"@type": "Country", "name": c["name"]},
-         "citation": YT},
+         "citation": [YT] + sorted({u for t in TRUCOS.get(c["slug"], []) for u in t["fuentes"]})},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a,
             "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in qs]},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -201,6 +208,13 @@ def country_page(c):
 <li><b>Busca dónde dormir.</b> Los hostales y las habitaciones en casas de gente local son lo más barato.</li>
 <li><b>Muévete como los locales.</b> Autobús, tren y minibús cuestan mucho menos que los taxis y las excursiones privadas.</li></ol>""")
     o.append('<h2>Consejos para gastar poco</h2><ul>' + "".join(f"<li>{E(t)}</li>" for t in c["consejos"]) + "</ul>")
+    tr = TRUCOS.get(c["slug"], [])
+    if tr:
+        o.append(f'<h2>Trucos comprobados para {E(c["name"])}</h2><p>Estos trucos están confirmados en al menos dos fuentes distintas. Toca una fuente para leer más.</p><ol class="tips">')
+        for t in tr:
+            src = " · ".join(f'<a href="{E(u)}" rel="noopener" target="_blank">{E(dom(u))}</a>' for u in t["fuentes"])
+            o.append(f'<li>{E(t["truco"])}<span class="fx">Fuentes: {src}</span></li>')
+        o.append("</ol>")
     o.append("<h2>Preguntas frecuentes</h2>" + "".join(f"<details><summary>{E(a)}</summary><p>{E(b)}</p></details>" for a, b in qs))
     if v:
         o.append(f'<h2>Vídeos de {E(c["name"])}</h2><p>Estos son mis vídeos de este viaje. Toca uno para verlo aquí mismo.</p>')
@@ -261,7 +275,7 @@ def paises_page():
     o.append('<p class="crumbs"><a href="../index.html">Inicio</a> › <a href="index.html">Blog</a> › Países visitados</p>')
     o.append(f"<h1>Los {VISITADOS_TOTAL} países que he visitado</h1>")
     o.append(f'<p class="lead">Hola, soy <b>Michelle Cano Sánchez</b>, de <b>Botas Viajeras</b>. Con mochila, poco presupuesto y las mismas botas, he visitado <b>{VISITADOS_TOTAL} países</b> en cuatro continentes. Los que están en color tienen guía: toca para abrirla.</p>')
-    o.append(f'<figure>{img("botas-viajeras-mura-iglesia-romanica", "Las botas de Botas Viajeras", eager=True)}<figcaption>Las mismas botas, en Mura (España).</figcaption></figure>')
+    o.append(f'<figure>{img("botas-viajeras-collage-viajes", "Collage de fotos de viajes de Botas Viajeras con amigos por el mundo", eager=True)}<figcaption>Algunos momentos de mis viajes: Islandia, Islas Feroe, Estambul, Belgrado, Londres y más.</figcaption></figure>')
     for cont, l in VISITADOS:
         o.append(f"<h2>{E(cont)} <small style='color:var(--mut);font-weight:400'>({len(l)})</small></h2><ul class='chips'>")
         for n in sorted(l):

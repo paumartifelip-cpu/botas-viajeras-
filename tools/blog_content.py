@@ -402,3 +402,28 @@ GUIA = {"Bosnia y Herzegovina":"bosnia","Bulgaria":"bulgaria","Croacia":"croacia
 # Vídeo de portada para las tarjetas de países sin foto propia
 for _c in COUNTRIES:
     _c["portada"] = {"panama": "JOD33gtbJ0Q", "costa-rica": "eIqBIxjHJmY"}.get(_c["slug"])
+
+# ---- Fotos y guía añadidas (collages de Marruecos, Irán y Turquía) ----
+FOTOS["iran"] = [("iran-yazd-azulejos-botas-viajeras", "Botas Viajeras junto a los azulejos de la Mezquita Jameh de Yazd, Irán"),
+                 ("iran-yazd-mezquita-jameh", "Mezquita Jameh de Yazd, en Irán"),
+                 ("iran-yazd-minaretes-mezquita-jameh", "Los minaretes de la Mezquita Jameh de Yazd")]
+FOTOS["turquia"] = [("turquia-estambul-santa-sofia-cupula", "La cúpula de Santa Sofía, en Estambul")]
+FOTOS["espana"].append(("espana-barcelona-la-pedrera-azotea", "La azotea de La Pedrera (Casa Milà), de Gaudí, en Barcelona"))
+FOTOS["marruecos"] = [("marruecos-sahara-camellos-botas-viajeras", "Botas Viajeras con amigos y camellos en el desierto del Sahara, Marruecos"),
+                      ("marruecos-fez-curtiduria", "Una curtiduría tradicional de cuero en Fez")]
+GUIA["Marruecos"] = "marruecos"
+for _c in COUNTRIES:
+    if _c["slug"] == "espana":
+        _c["lugares"] = [(n, t + " Allí está La Pedrera, de Gaudí." if n == "Barcelona" else t) for n, t in _c["lugares"]]
+COUNTRIES.append(dict(slug="marruecos", tag="Marruecos", name="Marruecos", flag="🇲🇦", region="africa",
+  capital="Rabat", moneda="Dírham marroquí", dias="7 a 10 días", cuando="Primavera y otoño (el verano en el desierto es muy caluroso)",
+  metafora="Marruecos es como abrir una caja de especias: colores, olores y sonidos por todas partes, y al final, el silencio del desierto.",
+  resumen="En Marruecos, Botas Viajeras visitó Fez, con sus curtidurías de cuero tradicionales, y durmió en el desierto del Sahara después de un paseo en camello.",
+  barato="Sí, es uno de los países más baratos para viajar desde Europa, sobre todo en comida y alojamiento sencillo.",
+  lugares=[("Desierto del Sahara","Paseo en camello entre dunas enormes y noche bajo las estrellas."),
+           ("Fez","La medina más laberíntica del país y sus curtidurías de cuero, donde se tiñen las pieles como hace siglos.")],
+  consejos=["Negocia los precios en los mercados: el primer precio casi nunca es el final.",
+            "En las curtidurías de Fez se ven desde las terrazas de las tiendas de cuero: es normal que después te enseñen la tienda o te pidan propina, así que decide antes cuánto quieres dar.",
+            "Lleva un pañuelo para el desierto: protege del sol y de la arena."],
+  alerta=None))
+REGIONS.insert(4, ("africa", "África"))

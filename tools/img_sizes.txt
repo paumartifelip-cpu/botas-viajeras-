@@ -23,3 +23,10 @@ uzbekistan-samarcanda-shah-i-zinda-botas-viajeras 1600 1067
 uzbekistan-samarcanda-shah-i-zinda-vestido 1067 1600 
 uzbekistan-samarcanda-shah-i-zinda 1600 1067 
 uzbekistan-taskent-hazrati-imam-botas-viajeras 1600 1067 
+marruecos-fez-curtiduria 946 1426
+marruecos-sahara-camellos-botas-viajeras 940 708
+espana-barcelona-la-pedrera-azotea 940 708
+iran-yazd-azulejos-botas-viajeras 939 1420
+iran-yazd-minaretes-mezquita-jameh 944 704
+turquia-estambul-santa-sofia-cupula 944 706
+botas-viajeras-collage-viajes 1600 1189
