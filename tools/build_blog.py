@@ -9,12 +9,12 @@ SIZES = {l.split()[0]: (int(l.split()[1]), int(l.split()[2])) for l in open(os.p
 def img(f, alt, cls="", thumb=False, eager=False, prefix="../"):
     w, h = SIZES.get(f, (1600, 1067))
     if thumb: w, h = 640, round(640 * h / w)
-    src = f"{prefix}assets/img/{'thumbs/' if thumb else ''}{f}.jpg"
+    src = f"{prefix}assets/img/{'thumbs/' if thumb else ''}{f}.jpg?v=2"
     return f'<img src="{src}" alt="{E(alt)}" width="{w}" height="{h}"{" class=" + chr(34) + cls + chr(34) if cls else ""} loading="{"eager" if eager else "lazy"}" decoding="async">'
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://paumartifelip-cpu.github.io/botas-viajeras-"
+SITE = "https://lasbotasviajeras.com"
 YT = "https://www.youtube.com/@botasviajeras"
 E = html.escape
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://paumartifelip-cpu.github.io/botas-viajeras-/sitemap.xml
+Sitemap: https://lasbotasviajeras.com/sitemap.xml

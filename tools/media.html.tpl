@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Media | Vídeos de Botas Viajeras</title>
 <meta name="description" content="Todos los vídeos de Botas Viajeras en un solo sitio, con buscador y filtro por países: Kirguistán, Irán, Rumanía, Balcanes, Turquía, Ucrania y más.">
-<link rel="canonical" href="https://paumartifelip-cpu.github.io/botas-viajeras-/media.html">
+<link rel="canonical" href="https://lasbotasviajeras.com/media.html">
 <meta property="og:title" content="Media | Vídeos de Botas Viajeras">
 <meta property="og:description" content="Busca y mira todos los vídeos de viajes de bajo presupuesto sin salir de la web.">
 <meta property="og:type" content="website">
