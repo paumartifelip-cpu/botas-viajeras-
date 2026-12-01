@@ -46,11 +46,34 @@ button.on small{color:#fff}
 #more{display:block;margin:26px auto 0;font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 26px;border-radius:4px}
 .btn{display:inline-block;background:var(--a);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}
 footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var(--mut);font-size:.9rem}
+
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:40px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font-size:1.25rem;cursor:pointer;padding:0}
+html{-webkit-text-size-adjust:100%}img{max-width:100%}main,section,footer{overflow-wrap:break-word}
+@media(max-width:700px){
+ nav{flex-wrap:wrap;height:auto;min-height:56px;padding-top:8px;padding-bottom:8px}
+ .menu-btn{display:flex}
+ nav>div{display:none;width:100%;flex-direction:column;padding:6px 0 2px}
+ header.open nav>div{display:flex}
+ nav>div a{margin:0!important;padding:13px 4px;border-top:1px solid var(--line);font-size:1.05rem}
+}
+#csel{display:none}
+@media(max-width:700px){
+ .w{padding:0 16px}
+ h1{font-size:1.6rem;margin-top:24px}
+ .bar{flex-direction:column;align-items:stretch}
+ #q{min-width:0;width:100%}
+ .seg{width:100%}.seg button{flex:1;padding:10px 6px}
+ #chips{display:none}
+ #csel{display:block;width:100%;padding:11px 12px;font:inherit;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);margin-bottom:6px}
+ .grid{grid-template-columns:1fr;gap:14px}
+ .btn{display:block;text-align:center}
+}
 </style>
 </head>
 <body>
 <header><div class="w"><nav>
 <b><a href="index.html">🥾 Botas Viajeras</a></b>
+<button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
 <div><a href="index.html#destinos">Destinos</a><a href="blog/index.html">Blog</a><a class="on" href="media.html">Media</a><a href="index.html#sobre-mi">Sobre mí</a></div>
 </nav></div></header>
 <main class="w">
@@ -60,9 +83,10 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 
 <h2 id="lib">Biblioteca</h2>
 <div class="bar">
-<input id="q" type="search" placeholder="Buscar: Kirguistán, Estambul, Drácula, playa…" aria-label="Buscar vídeos" autocomplete="off">
+<input id="q" type="search" placeholder="Buscar país, ciudad o tema…" aria-label="Buscar vídeos" autocomplete="off">
 <div class="seg" id="seg"><button data-s="all" class="on">Todos</button><button data-s="0">Vídeos</button><button data-s="1">Shorts</button></div>
 </div>
+<select id="csel" aria-label="Filtrar por país"></select>
 <div class="chips" id="chips"></div>
 <div class="count" id="count"></div>
 <div class="grid" id="grid"></div>
@@ -82,7 +106,9 @@ var chips=$('chips');
 function chip(label,val,n){var b=document.createElement('button');b.dataset.c=val;b.innerHTML=esc(label)+(n?'<small>'+n+'</small>':'');if(val===st.c)b.className='on';chips.appendChild(b)}
 chip('Todos los países','',DATA.length);
 COUNTRIES.forEach(function(c){chip(c[1]+' '+c[0],c[0],c[2])});
-chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.c=b.dataset.c;[].forEach.call(chips.children,function(x){x.className=x===b?'on':''});shown=PAGE;render()});
+var csel=$('csel');csel.innerHTML='<option value="">🌍 Todos los países ('+DATA.length+')</option>'+COUNTRIES.map(function(c){return '<option value="'+esc(c[0])+'">'+c[1]+' '+esc(c[0])+' ('+c[2]+')</option>'}).join('');
+csel.addEventListener('change',function(){st.c=csel.value;[].forEach.call(chips.children,function(x){x.className=x.dataset.c===st.c?'on':''});shown=PAGE;render()});
+chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.c=b.dataset.c;csel.value=st.c;[].forEach.call(chips.children,function(x){x.className=x===b?'on':''});shown=PAGE;render()});
 $('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.s=b.dataset.s;[].forEach.call($('seg').children,function(x){x.className=x===b?'on':''});shown=PAGE;render()});
 var tm;$('q').addEventListener('input',function(e){clearTimeout(tm);tm=setTimeout(function(){st.q=norm(e.target.value.trim());shown=PAGE;render()},120)});
 $('more').addEventListener('click',function(){shown+=PAGE;render()});
@@ -103,5 +129,6 @@ function render(){
 }
 render();
 </script>
+<script>(function(){var h=document.querySelector('header'),b=h&&h.querySelector('.menu-btn');if(!b)return;b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'});h.querySelectorAll('nav>div a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='☰'})})})();</script>
 </body>
 </html>

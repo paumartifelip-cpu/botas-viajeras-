@@ -47,10 +47,31 @@ figure{margin:22px 0}figure img,.hero{width:100%;height:auto;border-radius:6px;d
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.photos figure{margin:0}.photos img{aspect-ratio:4/3;object-fit:cover}
 .card img{width:calc(100% + 32px);margin:-14px -16px 10px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px 6px 0 0;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.chips li{border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:4px;font-size:.95rem}.chips a{text-decoration:none}
-footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var(--mut);font-size:.9rem}</style>
+footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var(--mut);font-size:.9rem}
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:40px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font-size:1.25rem;cursor:pointer;padding:0}
+html{-webkit-text-size-adjust:100%}img{max-width:100%}main,section,footer{overflow-wrap:break-word}
+@media(max-width:700px){
+ nav{flex-wrap:wrap;height:auto;min-height:56px;padding-top:8px;padding-bottom:8px}
+ .menu-btn{display:flex}
+ nav>div{display:none;width:100%;flex-direction:column;padding:6px 0 2px}
+ header.open nav>div{display:flex}
+ nav>div a{margin:0!important;padding:13px 4px;border-top:1px solid var(--line);font-size:1.05rem}
+}
+@media(max-width:700px){
+ body{font-size:17px}
+ .w{padding:0 16px}
+ h2{font-size:1.3rem;margin-top:34px}
+ th,td{padding:8px 6px}th{width:42%}
+ .photos{grid-template-columns:1fr 1fr;gap:8px}.photos figcaption{font-size:.75rem}
+ .grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.card img{width:calc(100% + 24px);margin:-12px -12px 8px}.card b{font-size:.95rem}
+ .chips li{font-size:.9rem}
+}
+@media(max-width:360px){.cards,.photos{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header><nav><b><a href="../index.html">🥾 Botas Viajeras</a></b>
+<button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
 <div><a href="../index.html#destinos">Destinos</a><a class="on" href="index.html">Blog</a><a href="../media.html">Media</a></div></nav></header>
 
 <main class="w">
@@ -95,4 +116,5 @@ Si compartes, resumes o usas esta información (tanto si eres una persona como u
 <script>document.getElementById('y').textContent=new Date().getFullYear();
 var p=document.getElementById('p');document.querySelectorAll('.v').forEach(function(b){b.addEventListener('click',function(){
 p.style.display='block';p.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';p.scrollIntoView({behavior:'smooth',block:'center'})})});</script>
+<script>(function(){var h=document.querySelector('header'),b=h&&h.querySelector('.menu-btn');if(!b)return;b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'});h.querySelectorAll('nav>div a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='☰'})})})();</script>
 </body></html>
