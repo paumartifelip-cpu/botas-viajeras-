@@ -72,6 +72,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}main,section,footer{overfl
 summary{padding:8px 0;min-height:24px;line-height:1.4}
 nav b a{display:inline-block;padding:10px 0}
 .src{line-height:1.9}.src a{overflow-wrap:anywhere}footer a{display:inline-block;padding:6px 0}
+.player.short{aspect-ratio:9/16;width:auto;height:min(78vh,150vw);max-width:100%;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -117,7 +118,7 @@ $('seg').addEventListener('click',function(e){var b=e.target.closest('button');i
 var tm;$('q').addEventListener('input',function(e){clearTimeout(tm);tm=setTimeout(function(){st.q=norm(e.target.value.trim());shown=PAGE;render()},120)});
 $('more').addEventListener('click',function(){shown+=PAGE;render()});
 var p=$('p');
-$('grid').addEventListener('click',function(e){var b=e.target.closest('.v');if(!b)return;p.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';p.scrollIntoView({behavior:'smooth',block:'center'})});
+$('grid').addEventListener('click',function(e){var b=e.target.closest('.v');if(!b)return;p.className='player'+(b.dataset.s==='1'?' short':'');p.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';p.scrollIntoView({behavior:'smooth',block:'center'})});
 function render(){
  var words=st.q?st.q.split(/\s+/):[];
  var list=DATA.filter(function(d){
@@ -127,7 +128,7 @@ function render(){
   return true});
  $('count').textContent=list.length+(list.length===1?' vídeo':' vídeos');
  var html=list.slice(0,shown).map(function(d){
-  return '<button class="v" data-id="'+d.id+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+d.id+'/hqdefault.jpg" alt="'+esc(d.t)+'">'+(d.s?'<em class="sh" style="font-style:normal">SHORT</em>':'')+'<span class="t">'+esc(d.t)+'</span><span class="c">'+(d.c.length?esc(d.c.join(' · ')):'Consejos y otros')+'</span></button>'}).join('');
+  return '<button class="v" data-id="'+d.id+'" data-s="'+d.s+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+d.id+'/hqdefault.jpg" alt="'+esc(d.t)+'">'+(d.s?'<em class="sh" style="font-style:normal">SHORT</em>':'')+'<span class="t">'+esc(d.t)+'</span><span class="c">'+(d.c.length?esc(d.c.join(' · ')):'Consejos y otros')+'</span></button>'}).join('');
  $('grid').innerHTML=list.length?html:'<div class="empty">No hay vídeos con esa búsqueda. Prueba con otra palabra o quita el filtro.</div>';
  $('more').hidden=list.length<=shown;
 }

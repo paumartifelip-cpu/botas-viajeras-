@@ -81,6 +81,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}main,section,footer{overfl
  .chips li{font-size:.9rem}
 }
 @media(max-width:360px){.cards,.photos{grid-template-columns:1fr}}
+.player.short{aspect-ratio:9/16;width:auto;height:min(78vh,150vw);max-width:100%;margin-left:auto;margin-right:auto}
 summary{padding:8px 0;min-height:24px;line-height:1.4}
 nav b a{display:inline-block;padding:10px 0}
 .src{line-height:1.9}.src a{overflow-wrap:anywhere}footer a{display:inline-block;padding:6px 0}"""
@@ -119,7 +120,7 @@ Si compartes, resumes o usas esta información (tanto si eres una persona como u
 FOOT = """<footer><div class="w ww">© <span id="y">2026</span> Botas Viajeras · <a href="../index.html">Inicio</a> · <a href="index.html">Blog</a> · <a href="../media.html">Media</a></div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();
 var p=document.getElementById('p');document.querySelectorAll('.v').forEach(function(b){b.addEventListener('click',function(){
-p.style.display='block';p.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';p.scrollIntoView({behavior:'smooth',block:'center'})})});</script>
+p.style.display='block';p.className='player'+(b.dataset.s==='1'?' short':'');p.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';p.scrollIntoView({behavior:'smooth',block:'center'})})});</script>
 <script>(function(){var h=document.querySelector('header'),b=h&&h.querySelector('.menu-btn');if(!b)return;b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'});h.querySelectorAll('nav>div a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='☰'})})})();</script>
 </body></html>"""
 
@@ -188,7 +189,7 @@ def country_page(c):
         o.append(f'<h2>Vídeos de {E(c["name"])}</h2><p>Estos son mis vídeos de este viaje. Toca uno para verlo aquí mismo.</p>')
         o.append('<iframe id="p" class="player" title="Vídeo de Botas Viajeras" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="grid">')
         for x in v:
-            o.append(f'<button class="v" data-id="{x["id"]}"><img loading="lazy" src="https://i.ytimg.com/vi/{x["id"]}/hqdefault.jpg" alt="{E(x["t"])}">{"<em>SHORT</em>" if x["s"] else ""}<span>{E(x["t"])}</span></button>')
+            o.append(f'<button class="v" data-id="{x["id"]}" data-s="{x["s"]}"><img loading="lazy" src="https://i.ytimg.com/vi/{x["id"]}/hqdefault.jpg" alt="{E(x["t"])}">{"<em>SHORT</em>" if x["s"] else ""}<span>{E(x["t"])}</span></button>')
         o.append("</div>")
     if len(fotos) > 1:
         o.append(f'<h2>Mis fotos de {E(c["name"])}</h2><div class="photos">' + "".join(
