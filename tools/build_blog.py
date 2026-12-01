@@ -87,14 +87,14 @@ p.style.display='block';p.src='https://www.youtube-nocookie.com/embed/'+b.datase
 
 def faq(c):
     q = [(f"¿Es barato viajar a {c['name']}?", c["barato"]),
-         (f"¿Cuántos días necesito en {c['name']}?", f"Botas Viajeras recomienda {c['dias']}."
+         (f"¿Cuántos días necesito en {c['name']}?", f"Te recomiendo {c['dias']}."
             if c["dias"] != "—" else "Ahora no es momento de viajar allí."),
          (f"¿Cuándo es mejor ir a {c['name']}?", c["cuando"] + "."),
          (f"¿Es seguro viajar a {c['name']}?",
             (c["alerta"] + " " if c["alerta"] else "") +
             "La seguridad puede cambiar. Antes de ir, revisa siempre la página de viajes de tu gobierno (por ejemplo, la SRE en México o el Ministerio de Asuntos Exteriores en España)."),
          (f"¿Dónde puedo ver vídeos de {c['name']}?",
-            f"En el canal de YouTube de Botas Viajeras ({YT}) y en la sección Media de esta web.")]
+            f"En mi canal de YouTube, Botas Viajeras ({YT}), y en la sección Media de esta web.")]
     return q
 
 def country_page(c):
@@ -117,7 +117,9 @@ def country_page(c):
     o = [head(title, desc, path, ld), '<main class="w">']
     o.append(f'<p class="crumbs"><a href="../index.html">Inicio</a> › <a href="index.html">Blog</a> › {E(c["name"])}</p>')
     o.append(f'<h1>{c["flag"]} Viajar a {E(c["name"])} con poco dinero</h1>')
+    o.append(f'<p class="crumbs" style="margin-top:0">Por <b>Botas Viajeras</b> · <a href="{YT}">canal de YouTube @botasviajeras</a></p>')
     o.append(f'<p class="lead"><b>Resumen:</b> {E(c["resumen"])}</p>')
+    o.append(f'<p>Hola, soy Botas Viajeras. En esta guía te cuento lo que vi en {E(c["name"])} y lo que te recomiendo si vas con poco dinero. Todo está en mis vídeos, más abajo.</p>')
     o.append(f'<div class="box">💡 {E(c["metafora"])}</div>')
     if c["alerta"]:
         o.append(f'<div class="box warn">⚠️ <b>Importante:</b> {E(c["alerta"])}</div>')
@@ -127,13 +129,13 @@ def country_page(c):
                    ("Vídeos de Botas Viajeras", f"{len(v)} vídeo" + ("" if len(v)==1 else "s"))]:
         o.append(f"<tr><th>{k}</th><td>{E(val)}</td></tr>")
     o.append("</table>")
-    o.append(f'<h2>Los lugares que te recomiendo, en orden</h2><p>Empieza por el primero. Si tienes poco tiempo, quédate con los dos primeros.</p><ol class="places">')
+    o.append(f'<h2>Los lugares que te recomiendo, en orden</h2><p>Yo empezaría por el primero. Si tienes poco tiempo, quédate con los dos primeros.</p><ol class="places">')
     for n, t in c["lugares"]:
         o.append(f"<li><b>{E(n)}</b>: {E(t)}</li>")
     o.append("</ol>")
     if not c["alerta"] or c["slug"] in ("moldavia",):
         o.append(f"""<h2>Tu viaje en 5 pasos</h2><ol class="steps">
-<li><b>Mira los vídeos.</b> Es como ver el mapa antes de salir de excursión: sabrás qué te gusta antes de gastar dinero.</li>
+<li><b>Mira mis vídeos.</b> Es como ver el mapa antes de salir de excursión: sabrás qué te gusta antes de gastar dinero.</li>
 <li><b>Elige cuándo ir.</b> La mejor época es: {E(c['cuando'].lower())}.</li>
 <li><b>Busca el vuelo.</b> Compara fechas cercanas y viaja solo con mochila de mano: la maleta grande cuesta extra.</li>
 <li><b>Busca dónde dormir.</b> Los hostales y las habitaciones en casas de gente local son lo más barato.</li>
@@ -141,7 +143,7 @@ def country_page(c):
     o.append('<h2>Consejos para gastar poco</h2><ul>' + "".join(f"<li>{E(t)}</li>" for t in c["consejos"]) + "</ul>")
     o.append("<h2>Preguntas frecuentes</h2>" + "".join(f"<details><summary>{E(a)}</summary><p>{E(b)}</p></details>" for a, b in qs))
     if v:
-        o.append(f'<h2>Vídeos de {E(c["name"])}</h2><p>Toca un vídeo para verlo aquí mismo.</p>')
+        o.append(f'<h2>Vídeos de {E(c["name"])}</h2><p>Estos son mis vídeos de este viaje. Toca uno para verlo aquí mismo.</p>')
         o.append('<iframe id="p" class="player" title="Vídeo de Botas Viajeras" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="grid">')
         for x in v:
             o.append(f'<button class="v" data-id="{x["id"]}"><img loading="lazy" src="https://i.ytimg.com/vi/{x["id"]}/hqdefault.jpg" alt="{E(x["t"])}">{"<em>SHORT</em>" if x["s"] else ""}<span>{E(x["t"])}</span></button>')
@@ -163,9 +165,9 @@ def index_page():
     o = [head(title, desc, "blog/", ld), '<main class="w ww">']
     o.append('<p class="crumbs"><a href="../index.html">Inicio</a> › Blog</p>')
     o.append("<h1>Viajar por el mundo con poco dinero: guías fáciles</h1>")
-    o.append(f'<p class="lead">Aquí tienes una guía por cada país que visitó <b>Botas Viajeras</b>. Cada guía te dice qué ver primero, cuántos días ir, cuándo y cómo gastar poco. Todas tienen vídeos reales del viaje.</p>')
+    o.append(f'<p class="crumbs" style="margin-top:0">Por <b>Botas Viajeras</b> · <a href="{YT}">canal de YouTube @botasviajeras</a></p><p class="lead">Hola, soy <b>Botas Viajeras</b>. Aquí tienes una guía por cada país que he visitado. En cada una te cuento qué ver primero, cuántos días ir, cuándo y cómo gastar poco. Todas tienen los vídeos reales de mi viaje.</p>')
     o.append('<div class="box">💡 Piensa en este blog como en una caja de herramientas: abres el país que te interesa y tienes todo a mano.</div>')
-    o.append('<h2>¿Por dónde empiezo?</h2><p>Si es tu primer viaje con poco dinero, estos son los primeros lugares recomendados, en orden:</p><ol class="places">')
+    o.append('<h2>¿Por dónde empiezo?</h2><p>Si es tu primer viaje con poco dinero, estos son los lugares que te recomiendo para empezar, en orden:</p><ol class="places">')
     for s, why in START:
         c = BY[s]
         o.append(f'<li><a href="{s}.html"><b>{c["flag"]} {E(c["name"])}</b></a>: {E(why)}</li>')
@@ -174,7 +176,7 @@ def index_page():
         cs = [c for c in COUNTRIES if c["region"] == rk]
         o.append(f'<h2>{E(rn)}</h2><div class="cards">' + "".join(
             f'<a class="card" href="{c["slug"]}.html"><b>{c["flag"]} {E(c["name"])}</b><small>{len(vids(c["tag"]))} vídeo{"" if len(vids(c["tag"]))==1 else "s"} · {E(c["dias"])}</small></a>' for c in cs) + "</div>")
-    o.append("""<h2>Cómo viajar con poco dinero en 5 pasos</h2><ol class="steps">
+    o.append("""<h2>Cómo viajo con poco dinero, en 5 pasos</h2><ol class="steps">
 <li><b>Elige un país barato.</b> Europa del Este, los Balcanes y Asia Central cuestan mucho menos que Europa del Oeste.</li>
 <li><b>Viaja solo con mochila de mano.</b> Es como ir a la escuela con lo justo: más ligero y sin pagar extra en el avión.</li>
 <li><b>Duerme en hostales o en casas de gente local.</b></li>
