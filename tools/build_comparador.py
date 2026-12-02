@@ -74,17 +74,31 @@ for iso, c in countries.items():
         common = [yy for yy in su if yy in sp and yy >= 2018]
         if common:
             yy = max(common); price = round(su[yy] / sp[yy], 3); price_year = yy
-    hom, hy = latest("homicidios", iso, 2012)
+    hs_ = {y: v for y, v in series["homicidios"].get(iso, {}).items() if y >= 2012}
+    last5 = sorted(hs_)[-5:]
+    hom = sum(hs_[y] for y in last5) / len(last5) if last5 else None
+    hy = (f"{last5[0]}–{last5[-1]}" if len(last5) > 1 else str(last5[0])) if last5 else None
+    nyears = len(last5)
     net, ny = latest("internet", iso)
     inf, iy = latest("inflacion", iso)
     pop, py = latest("poblacion", iso)
     if price is None and hom is None and net is None:
         continue
     name = NAME_FIX.get(iso, c["name"].strip())
-    rows.append({"i": iso, "n": name, "f": flag(c["iso2Code"]), "r": c["region"]["value"].strip(),
+    import math
+    clamp = lambda v: max(0, min(100, round(v)))
+    ps = clamp((1.25 - price) / (1.25 - 0.15) * 100) if price else None
+    hrel = bool(hom is not None and pop and pop >= 1_000_000 and nyears >= 3)
+    hsc = clamp(100 * (1 - math.log(max(hom, 0.05) / 0.5) / math.log(100))) if hom is not None else None
+    wsc = clamp(net) if net is not None else None
+    gsc = clamp(100 * math.log(max(ppa, 1000) / 1000) / math.log(120)) if ppa else None
+    xsc = clamp(100 - abs(inf - 2) * 4) if inf is not None else None
+    parts = [v for v in (ps, hsc if hrel else None, wsc, gsc, xsc) if v is not None]
+    nota = round(sum(parts) / len(parts)) if len(parts) >= 3 else None
+    rows.append({"ps": ps, "hs": hsc, "hr": 1 if hrel else 0, "ws": wsc, "gs": gsc, "xs": xsc, "nt": nota, "i": iso, "n": name, "f": flag(c["iso2Code"]), "r": c["region"]["value"].strip(),
                  "p": price, "py": price_year if price else None,
                  "g": round(ppa) if ppa else None, "gy": y2,
-                 "h": round(hom, 1) if hom is not None else None, "hy": hy,
+                 "h": round(hom, 1) if hom is not None else None, "hy": hy, "hn": nyears,
                  "w": round(net) if net is not None else None, "wy": ny,
                  "x": round(inf, 1) if inf is not None else None, "xy": iy,
                  "o": round(pop) if pop else None,

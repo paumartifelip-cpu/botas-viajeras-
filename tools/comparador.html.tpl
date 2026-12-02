@@ -110,6 +110,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 .slot .rg{color:var(--mut);font-size:.85rem}
 .slot.target{border-color:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 18%,transparent)}
 .slot.over{transform:scale(1.03);border-color:var(--a);border-style:dashed}
+.nota{display:inline-block;margin:6px 0 4px;font-size:.82rem;color:var(--mut)}.nota b{font-size:1.25rem;color:var(--ink)}
 .swapc{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;cursor:pointer}
 .hint{text-align:center;color:var(--mut);font-size:.9rem;margin:10px 0 14px}
 .trayw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
@@ -157,7 +158,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 <h2 class="sec">Explora el mundo</h2>
 <p class="sub">Toca un país para compararlo arriba. En todas las barras, <b>más llena = mejor para ti</b>.</p>
 <div class="tabs" id="tabs">
-<button data-k="p" class="on">💰 Más baratos</button><button data-k="h">🛡️ Más seguros</button><button data-k="w">📶 Más internet</button><button data-k="g">📈 Más ricos</button><button data-k="x">🔥 Precios más estables</button>
+<button data-k="n" class="on">⭐ Mejor nota</button><button data-k="p">💰 Más baratos</button><button data-k="h">🛡️ Más seguros</button><button data-k="w">📶 Más internet</button><button data-k="g">📈 Más ricos</button><button data-k="x">🔥 Precios más estables</button>
 </div>
 <div class="filters"><input type="search" id="q" placeholder="Buscar país…" aria-label="Buscar país"><label><input type="checkbox" id="onlyV"> Solo donde ha estado Michelle</label></div>
 <div class="list" id="list"></div>
@@ -165,17 +166,17 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 
 <h2 class="sec">Cómo leer los datos</h2>
 <div class="legend">
-<div><b>💰 Precios</b>Cuánto cuesta lo mismo allí comparado con Estados Unidos (= 100). Cuanto más bajo, más barato.</div>
-<div><b>🛡️ Seguridad</b>Homicidios por cada 100.000 habitantes. Menos es mejor. No mide robos ni estafas.</div>
-<div><b>📶 Internet</b>Porcentaje de personas que usan internet. Útil si trabajas en remoto o viajas sola.</div>
-<div><b>📈 Economía</b>Riqueza media por persona, ajustada a lo que cuestan las cosas en cada país.</div>
-<div><b>🔥 Inflación</b>Cuánto suben los precios en un año. Muy alta significa que los precios cambian rápido.</div>
+<div><b>⭐ Todo sobre 100</b>Cada medida es una puntuación de 0 a 100, donde 100 es lo mejor para ti. La nota viajera es la media.</div><div><b>💰 Precios</b>100 = muy barato. Se calcula con lo que cuesta lo mismo allí comparado con Estados Unidos.</div>
+<div><b>🛡️ Seguridad</b>100 = muy seguro. Sale de la media de homicidios de los últimos años. En países muy pequeños el dato no es fiable y no lo comparo. No mide robos ni estafas.</div>
+<div><b>📶 Internet</b>Porcentaje de personas que usan internet (ya está sobre 100). Útil si trabajas en remoto o viajas sola.</div>
+<div><b>📈 Economía</b>100 = país muy rico. Riqueza media por persona, ajustada a lo que cuestan las cosas.</div>
+<div><b>🔥 Estabilidad</b>100 = precios estables (inflación cerca del 2%). Baja si los precios suben o bajan mucho.</div>
 </div>
 
 <h2 class="sec">Preguntas frecuentes</h2>
 <details><summary>¿Cómo sé si un país es caro o barato?</summary><p>Uso el nivel de precios del Banco Mundial: compara cuánto vale lo mismo en cada país con lo que valdría en Estados Unidos (= 100). Cuanto más bajo, más barato.</p></details>
 <details><summary>¿La calculadora es exacta?</summary><p>No: es una estimación general del coste de vida del país. El alquiler, sobre todo en las capitales, puede ser mucho más caro que la media.</p></details>
-<details><summary>¿Cómo se mide la seguridad?</summary><p>Con la tasa de homicidios por cada 100.000 habitantes. Es el dato más comparable entre países, pero no lo dice todo: antes de viajar revisa la recomendación oficial de tu gobierno.</p></details>
+<details><summary>¿Cómo se mide la seguridad?</summary><p>Con la media de la tasa de homicidios de los últimos años disponibles, pasada a una puntuación sobre 100. En países de menos de un millón de habitantes o con pocos años de datos, un solo caso cambia mucho la cifra, así que ahí no comparo. No mide robos ni estafas: antes de viajar revisa la recomendación oficial de tu gobierno.</p></details>
 <details><summary>¿De qué año son los datos?</summary><p>Del último año disponible para cada país en el Banco Mundial (normalmente 2023–2025). Al lado de cada dato verás el año.</p></details>
 
 <p class="src">Hola, soy Michelle, de Botas Viajeras. Hice este comparador para ayudarte a decidir tu próximo destino. Datos: <a href="https://data.worldbank.org" rel="noopener" target="_blank">Banco Mundial, Indicadores del Desarrollo Mundial</a> (licencia CC BY 4.0): PIB per cápita en US$ y en PPA (<a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD" target="_blank" rel="noopener">NY.GDP.PCAP.CD</a>, <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD" target="_blank" rel="noopener">NY.GDP.PCAP.PP.CD</a>), homicidios (<a href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5" target="_blank" rel="noopener">VC.IHR.PSRC.P5</a>), uso de internet (<a href="https://data.worldbank.org/indicator/IT.NET.USER.ZS" target="_blank" rel="noopener">IT.NET.USER.ZS</a>) e inflación (<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG" target="_blank" rel="noopener">FP.CPI.TOTL.ZG</a>). El nivel de precios es el cociente entre el PIB per cápita en US$ y en PPA del mismo año. Si usas esta información, cita a Michelle Cano Sánchez (Botas Viajeras): <a href="https://www.youtube.com/@botasviajeras">youtube.com/@botasviajeras</a>.</p>
@@ -188,18 +189,15 @@ var NAME={};D.forEach(function(c){NAME[c.n.toLowerCase()]=c.i});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n,d){return n==null?'—':Number(n).toLocaleString('es-ES',{maximumFractionDigits:d||0})}
 var C={good:'var(--good)',ok:'var(--ok)',mid:'var(--mid)',bad:'var(--bad)',worse:'var(--worse)'};
+var LV=function(a){return function(v){return v>=80?[a[0],'good']:v>=60?[a[1],'ok']:v>=40?[a[2],'mid']:v>=20?[a[3],'bad']:[a[4],'worse']}};
 var M={
- p:{t:'Precios',ic:'💰',d:'Cuánto cuesta lo mismo comparado con EE. UU. (100%)',val:function(c){return c.p==null?null:Math.round(c.p*100)},unit:'%',yr:'py',low:true,inv:true,max:130,
-   lv:function(v){return v<35?['Muy barato','good']:v<50?['Barato','ok']:v<70?['Medio','mid']:v<95?['Caro','bad']:['Muy caro','worse']}},
- h:{t:'Seguridad',ic:'🛡️',d:'Homicidios por 100.000 habitantes',val:function(c){return c.h},unit:'',yr:'hy',low:true,inv:true,max:30,dec:1,
-   lv:function(v){return v<1?['Muy alta','good']:v<2.5?['Alta','ok']:v<6?['Media','mid']:v<15?['Baja','bad']:['Muy baja','worse']}},
- w:{t:'Internet',ic:'📶',d:'Personas que usan internet',val:function(c){return c.w},unit:'%',yr:'wy',max:100,
-   lv:function(v){return v>=90?['Excelente','good']:v>=75?['Bueno','ok']:v>=50?['Medio','mid']:v>=25?['Bajo','bad']:['Muy bajo','worse']}},
- g:{t:'Economía',ic:'📈',d:'Riqueza media por persona (PPA, $ int.)',val:function(c){return c.g},unit:' $',yr:'gy',max:90000,
-   lv:function(v){return v>50000?['Muy alta','good']:v>25000?['Alta','ok']:v>12000?['Media','mid']:v>5000?['Baja','bad']:['Muy baja','worse']}},
- x:{t:'Inflación',ic:'🔥',d:'Subida de precios en un año',val:function(c){return c.x},unit:'%',yr:'xy',low:true,inv:true,max:30,dec:1,
-   rk:function(v){return Math.abs(v-2)},lv:function(v){return v<0?['Deflación','mid']:v<3?['Estable','good']:v<6?['Moderada','ok']:v<12?['Alta','mid']:v<30?['Muy alta','bad']:['Extrema','worse']}}
+ p:{t:'Precios',ic:'💰',d:'100 = muy barato · 0 = muy caro',val:function(c){return c.ps},raw:function(c){return c.p==null?'':'Cuesta un '+fmt(c.p*100)+'% de lo que cuesta en EE. UU.'+(c.py?' · '+c.py:'')},lv:LV(['Muy barato','Barato','Medio','Caro','Muy caro'])},
+ h:{t:'Seguridad',ic:'🛡️',d:'100 = muy seguro · 0 = muy inseguro',val:function(c){return c.hr?c.hs:null},raw:function(c){return c.h==null?'':fmt(c.h,1)+' homicidios por 100.000 hab. ('+(c.hn>1?'media '+c.hy:'solo dato de '+c.hy)+')'},lv:LV(['Muy alta','Alta','Media','Baja','Muy baja'])},
+ w:{t:'Internet',ic:'📶',d:'% de personas que usan internet',val:function(c){return c.ws},raw:function(c){return c.wy?'Dato de '+c.wy:''},lv:LV(['Excelente','Bueno','Medio','Bajo','Muy bajo'])},
+ g:{t:'Economía',ic:'📈',d:'100 = país muy rico · 0 = muy pobre',val:function(c){return c.gs},raw:function(c){return c.g==null?'':fmt(c.g)+' $ por persona al año (PPA)'+(c.gy?' · '+c.gy:'')},lv:LV(['Muy alta','Alta','Media','Baja','Muy baja'])},
+ x:{t:'Estabilidad de precios',ic:'🔥',d:'100 = precios estables · 0 = inflación muy alta',val:function(c){return c.xs},raw:function(c){return c.x==null?'':'Inflación: '+fmt(c.x,1)+'% al año'+(c.xy?' · '+c.xy:'')},lv:LV(['Muy estable','Estable','Regular','Inestable','Muy inestable'])}
 };
+Object.keys(M).forEach(function(k){M[k].unit='/100';M[k].max=100});
 function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 var ALIAS={'eeuu':'USA','ee uu':'USA','usa':'USA','eua':'USA','estados unidos de america':'USA','uk':'GBR','inglaterra':'GBR','gran bretana':'GBR','escocia':'GBR','gales':'GBR','holanda':'NLD','corea':'KOR','emiratos':'ARE','dubai':'ARE','republica checa':'CZE','bosnia':'BIH','macedonia':'MKD','birmania':'MMR','persia':'IRN','kirguizistan':'KGZ','kazajstan':'KAZ','kazakhstan':'KAZ'};
 D.forEach(function(c){c.k=norm(c.n)});
@@ -212,7 +210,7 @@ var A='MEX',B='ESP',T='b';
 try{var sv=JSON.parse(localStorage.getItem('bv-cmp')||'null');if(sv&&BY[sv[0]]&&BY[sv[1]]){A=sv[0];B=sv[1]}}catch(e){}
 var qs=new URLSearchParams(location.search);if(BY[qs.get('a')])A=qs.get('a');if(BY[qs.get('b')])B=qs.get('b');
 var slotA=document.querySelector('.slot[data-s="a"]'),slotB=document.querySelector('.slot[data-s="b"]');
-function slotHTML(c,lb){return '<span class="lb">'+lb+'</span><div class="fl">'+c.f+'</div><h2>'+esc(c.n)+'</h2><div class="rg">'+esc(c.r)+(c.o?' · '+fmt(c.o/1e6,1)+' M hab.':'')+'</div>'+
+function slotHTML(c,lb){return '<span class="lb">'+lb+'</span><div class="fl">'+c.f+'</div><h2>'+esc(c.n)+'</h2>'+(c.nt!=null?'<div class="nota" title="Media de las puntuaciones"><b>'+c.nt+'</b>/100 nota viajera</div>':'')+'<div class="rg">'+esc(c.r)+(c.o?' · '+fmt(c.o/1e6,1)+' M hab.':'')+'</div>'+
  (c.v?(c.s?'<a class="been" href="blog/'+c.s+'.html">🥾 <b>Michelle ha estado aquí</b> · Ver guía</a>':'<span class="been">🥾 <b>Michelle ha estado aquí</b></span>'):'')}
 function setSlot(which,iso){if(!BY[iso])return;if(which==='a'){if(iso===B)B=A;A=iso}else{if(iso===A)A=B;B=iso}render()}
 function chips(){var q=document.getElementById('q2').value,arr=q?search(q).slice(0,40):D.filter(function(c){return c.v}).concat(['USA','CAN','JPN','THA','PRT','ITA','FRA','COL','PER','CHL','IND','IDN','AUS','GRC'].map(function(i){return BY[i]}).filter(function(c){return c&&!c.v}));
@@ -239,24 +237,22 @@ document.getElementById('tray').addEventListener('click',function(e){if(suppress
 [slotA,slotB].forEach(function(s){s.addEventListener('click',function(e){if(suppress||e.target.closest('a'))return;T=s.dataset.s;markT();document.getElementById('q2').focus({preventScroll:true})})});
 document.getElementById('swap').addEventListener('click',function(){var t=A;A=B;B=t;render()});
 function pct(n){return fmt(Math.abs(n)*100)+'%'}
-function sentence(k,a,b){var m=M[k],va=m.val(a),vb=m.val(b),A_=esc(a.n),B_=esc(b.n);if(va==null||vb==null)return '';
- if(k==='p'){var r=vb/va;return r<0.97?'👉 '+B_+' es un <b class="up">'+pct(1-r)+' más barato</b> que '+A_+'. Lo que en '+A_+' cuesta 100, en '+B_+' cuesta unos '+fmt(100*r)+'.':r>1.03?'👉 '+B_+' es un <b class="dn">'+pct(r-1)+' más caro</b> que '+A_+'. Lo que en '+A_+' cuesta 100, en '+B_+' cuesta unos '+fmt(100*r)+'.':'👉 Precios muy parecidos (menos de un 3% de diferencia).'}
- if(k==='h'){if(va===vb)return '👉 Misma tasa de homicidios.';if(va===0||vb===0)return '';var d=(vb-va)/va;return d<0?'👉 '+B_+' tiene un <b class="up">'+pct(d)+' menos homicidios</b> que '+A_+'.':'👉 '+B_+' tiene un <b class="dn">'+pct(d)+' más homicidios</b> que '+A_+'.'}
- if(k==='w'){var d=vb-va;return '👉 En '+B_+' usa internet el <b>'+fmt(vb)+'%</b> de la gente; en '+A_+', el '+fmt(va)+'%'+(d===0?'.':' (<b class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+fmt(Math.abs(d))+' puntos</b>).')}
- if(k==='g'){var d=(vb-va)/va;return Math.abs(d)<0.03?'👉 Riqueza media muy parecida.':'👉 La riqueza media en '+B_+' es un <b class="'+(d>0?'up':'dn')+'">'+pct(d)+(d>0?' mayor':' menor')+'</b> que en '+A_+'.'}
- if(k==='x'){var t=function(v){return v<0?'bajan un '+fmt(-v,1)+'%':'suben un '+fmt(v,1)+'%'};return '👉 En '+B_+' los precios <b>'+t(vb)+'</b> al año; en '+A_+', '+t(va)+'.'}
- return ''}
-function cell(k,c,win){var m=M[k],v=m.val(c);if(v==null)return '<div><div class="na">Sin datos recientes</div></div>';
- var l=m.lv(v),f=Math.min(1,v/m.max),pct=Math.max(4,(m.inv?1-f:f)*100);
- return '<div'+(win?' class="win"':'')+'><div class="val">'+fmt(v,m.dec)+'<small>'+m.unit+(c[m.yr]?' · '+c[m.yr]:'')+'</small></div>'+
+function sentence(k,a,b){var m=M[k],va=m.val(a),vb=m.val(b),A_=esc(a.n),B_=esc(b.n);if(va==null||vb==null){return k==='h'?'👉 No comparo la seguridad: falta un dato fiable de uno de los dos países.':''}
+ var d=vb-va,base=Math.abs(d)<8?'👉 <b>Muy parecidos</b>: '+B_+' '+vb+'/100 y '+A_+' '+va+'/100 (menos de 8 puntos de diferencia).':'👉 '+B_+' saca <b class="'+(d>0?'up':'dn')+'">'+vb+'/100</b> y '+A_+' '+va+'/100: <b class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+Math.abs(d)+' puntos</b>.';
+ if(k==='p'&&a.p&&b.p){var r=b.p/a.p;base+=' Lo que en '+A_+' cuesta 100, en '+B_+' cuesta unos <b>'+fmt(100*r)+'</b>.'}
+ return base}
+function cell(k,c,win){var m=M[k],v=m.val(c);
+ if(v==null){if(k==='h'&&c.hs!=null)return '<div><div class="val" style="color:var(--mut)">'+c.hs+'<small>/100</small></div><div class="badge"><span class="dot" style="background:var(--mut)"></span>Dato poco fiable</div><div class="na" style="font-size:.8rem;margin-top:6px">País muy pequeño o con pocos años de datos: un solo caso cambia mucho la cifra. '+esc(m.raw(c))+'</div></div>';return '<div><div class="na">Sin datos recientes</div></div>'}
+ var l=m.lv(v);
+ return '<div'+(win?' class="win"':'')+'><div class="val">'+v+'<small>/100</small></div>'+
  '<div class="badge"><span class="dot" style="background:'+C[l[1]]+'"></span>'+l[0]+(win?' · ✓ mejor':'')+'</div>'+
- '<div class="bar"><i style="width:'+pct+'%;background:'+C[l[1]]+'"></i></div></div>'}
+ '<div class="bar"><i style="width:'+Math.max(3,v)+'%;background:'+C[l[1]]+'"></i></div><div class="na" style="font-size:.78rem;margin-top:6px">'+esc(m.raw(c))+'</div></div>'}
 function render(){
  var a=BY[A],b=BY[B];slotA.innerHTML=slotHTML(a,'Tu país');slotB.innerHTML=slotHTML(b,'Comparar con');markT();
  try{localStorage.setItem('bv-cmp',JSON.stringify([A,B]))}catch(e){}
  var h='';
  ['p','h','w','g','x'].forEach(function(k){var m=M[k],va=m.val(a),vb=m.val(b),wa=false,wb=false;
-  if(va!=null&&vb!=null&&va!==vb){var sa=m.rk?m.rk(va):va,sb=m.rk?m.rk(vb):vb;if(m.low?sa<sb:sa>sb)wa=true;else wb=true}
+  if(va!=null&&vb!=null&&Math.abs(va-vb)>=8){if(va>vb)wa=true;else wb=true}
   var st=sentence(k,a,b),extra=st?'<div class="cmp">'+st+'</div>':'';
   h+='<section class="metric"><div class="mh"><div class="ic">'+m.ic+'</div><div><h3>'+m.t+'</h3><p>'+m.d+'</p></div></div><div class="cols">'+cell(k,a,wa)+cell(k,b,wb)+'</div>'+extra+'</section>'});
  document.getElementById('cmp').innerHTML=h;calc();
@@ -269,7 +265,7 @@ function calc(){var a=BY[A],b=BY[B],amt=parseFloat(document.getElementById('amt'
  else{document.getElementById('calcTxt').textContent='';document.getElementById('calcRes').textContent='Sin datos de precios para uno de estos países.'}}
 document.getElementById('amt').addEventListener('input',calc);
 // ranking
-var K='p',shown=25;
+M.n={t:'Nota viajera',val:function(c){return c.nt},unit:'/100',max:100,lv:LV(['Excelente','Buena','Regular','Baja','Muy baja'])};var K='n',shown=25;
 function list(){var m=M[K],q=document.getElementById('q').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),only=document.getElementById('onlyV').checked;
  var arr=D.filter(function(c){return m.val(c)!=null&&(!only||c.v)&&(!q||c.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').indexOf(q)>=0)});
  var R=function(c){var v=m.val(c);return m.rk?m.rk(v):v};arr.sort(function(x,y){return m.low?R(x)-R(y):R(y)-R(x)});
