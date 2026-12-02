@@ -122,6 +122,25 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 .dragging{opacity:.35}
 .cmp b.up{color:var(--good)}.cmp b.dn{color:var(--worse)}
 @media(max-width:700px){.slots{grid-template-columns:1fr 36px 1fr;gap:6px}.slot{padding:16px 8px;min-height:160px;border-radius:16px}.slot .fl{font-size:2.5rem}.slot h2{font-size:1.05rem}.slot .lb{left:10px;font-size:.62rem}.swapc{width:36px;height:36px}.tray{max-height:150px}}
+
+.slots{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px;margin:30px 0 6px}
+.slot{min-height:170px;padding:18px 10px}
+.slot .rm{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:1.1rem;cursor:pointer;line-height:1}
+.slot .nota{margin:4px 0}.slot .been{font-size:.75rem;padding:4px 8px}
+.slot.add{display:flex;flex-direction:column;align-items:center;justify-content:center;border-style:dashed;color:var(--mut);cursor:pointer}
+.slot.add .plus{font-size:2rem;line-height:1;margin-bottom:6px}
+.mr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;grid-template-areas:"n b s" "n l l";column-gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mr:first-of-type{border-top:0}
+.mr .mn{grid-area:n;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mr .mb{grid-area:b;display:block}.mr .mb .bar{display:block;margin:0;height:10px}.li .bv .bar{display:block}
+.mr .ms{grid-area:s;font-size:1.15rem;text-align:right;white-space:nowrap}.mr .ms small{color:var(--mut);font-size:.75rem}
+.mr .ml{grid-area:l;font-size:.8rem;font-weight:600}
+.mr .mx{grid-column:1/-1;font-size:.92rem;margin-top:6px;background:var(--soft);padding:8px 12px;border-radius:10px}
+.mr .mx b.up,.calc b.up{color:var(--good)}.mr .mx b.dn{color:var(--worse)}
+.mr.best .mn::after{content:""}
+.calc .res{font-size:clamp(1.15rem,4vw,1.6rem);font-weight:600;margin:4px 0}
+@media(max-width:700px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{min-height:150px}
+ .mr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n s" "b b" "l l";row-gap:4px}}
 </style>
 </head>
 <body>
@@ -131,15 +150,11 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 <main class="w">
 <section class="hero">
 <h1>Compara países.<br>Elige mejor.</h1>
-<p>¿Es más barato vivir allí? ¿Es seguro? ¿Hay buen internet? Elige dos países y míralo de un vistazo.</p>
+<p>¿Es más barato? ¿Es seguro? ¿Hay buen internet? Compara hasta 4 países de un vistazo.</p>
 </section>
 
-<section class="slots" id="slots" aria-label="Países a comparar">
-<div class="slot" data-s="a" tabindex="0"></div>
-<button class="swapc" id="swap" type="button" aria-label="Intercambiar países">⇄</button>
-<div class="slot" data-s="b" tabindex="0"></div>
-</section>
-<p class="hint">👆 <b>Arrastra una ficha</b> a un país para cambiarlo, o <b>tócala</b>. Arrastra un país sobre el otro para intercambiarlos.</p>
+<section class="slots" id="slots" aria-label="Países a comparar"></section>
+<p class="hint">👆 <b>Arrastra una ficha</b> a un país para cambiarlo o a <b>＋</b> para añadirlo. También puedes <b>tocarla</b>.</p>
 <div class="trayw">
 <input type="search" id="q2" placeholder="Busca un país (con o sin acentos)…" aria-label="Buscar país" autocomplete="off">
 <div class="tray" id="tray"></div>
@@ -149,10 +164,9 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 
 <section class="calc" aria-live="polite">
 <h2>¿Cuánto te alcanza allí?</h2>
-<p id="calcTxt"></p>
-<div class="row"><span>Si en <b id="cA"></b> gastas</span><input id="amt" type="number" inputmode="numeric" min="0" step="50" value="1000" aria-label="Cantidad"><span>al mes…</span></div>
-<div class="res" id="calcRes"></div>
-<small>Estimación según el nivel de precios del Banco Mundial. No incluye el alquiler exacto de cada ciudad.</small>
+<div class="row"><span>Si en <b id="cA"></b> gastas</span><input id="amt" type="number" inputmode="numeric" min="0" step="50" value="1000" aria-label="Cantidad"><span>al mes, para vivir igual necesitarías:</span></div>
+<div id="calcRes"></div>
+<small>Es una estimación del país en general. En las capitales el alquiler suele ser más caro.</small>
 </section>
 
 <h2 class="sec">Explora el mundo</h2>
@@ -166,8 +180,8 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 
 <h2 class="sec">Cómo leer los datos</h2>
 <div class="legend">
-<div><b>⭐ Todo sobre 100</b>Cada medida es una puntuación de 0 a 100, donde 100 es lo mejor para ti. La nota viajera es la media.</div><div><b>💰 Precios</b>100 = muy barato. Se calcula con lo que cuesta lo mismo allí comparado con Estados Unidos.</div>
-<div><b>🛡️ Seguridad</b>100 = muy seguro. Sale de la media de homicidios de los últimos años. En países muy pequeños el dato no es fiable y no lo comparo. No mide robos ni estafas.</div>
+<div><b>⭐ Todo sobre 100</b>Cada medida es una puntuación de 0 a 100, donde 100 es lo mejor para ti. La nota viajera es la media.</div><div><b>💰 Precios</b>100 = muy barato. Debajo verás cuánto gastarías allí por lo mismo que en tu país.</div>
+<div><b>🛡️ Seguridad</b>100 = muy seguro. Se basa en los homicidios de los últimos años. En países muy pequeños no hay dato fiable.</div>
 <div><b>📶 Internet</b>Porcentaje de personas que usan internet (ya está sobre 100). Útil si trabajas en remoto o viajas sola.</div>
 <div><b>📈 Economía</b>100 = país muy rico. Riqueza media por persona, ajustada a lo que cuestan las cosas.</div>
 <div><b>🔥 Estabilidad</b>100 = precios estables (inflación cerca del 2%). Baja si los precios suben o bajan mucho.</div>
@@ -185,19 +199,18 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 <script>
 var D=/*DATA*/[];
 var BY={};D.forEach(function(c){BY[c.i]=c});
-var NAME={};D.forEach(function(c){NAME[c.n.toLowerCase()]=c.i});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n,d){return n==null?'—':Number(n).toLocaleString('es-ES',{maximumFractionDigits:d||0})}
 var C={good:'var(--good)',ok:'var(--ok)',mid:'var(--mid)',bad:'var(--bad)',worse:'var(--worse)'};
 var LV=function(a){return function(v){return v>=80?[a[0],'good']:v>=60?[a[1],'ok']:v>=40?[a[2],'mid']:v>=20?[a[3],'bad']:[a[4],'worse']}};
 var M={
- p:{t:'Precios',ic:'💰',d:'100 = muy barato · 0 = muy caro',val:function(c){return c.ps},raw:function(c){return c.p==null?'':'Cuesta un '+fmt(c.p*100)+'% de lo que cuesta en EE. UU.'+(c.py?' · '+c.py:'')},lv:LV(['Muy barato','Barato','Medio','Caro','Muy caro'])},
- h:{t:'Seguridad',ic:'🛡️',d:'100 = muy seguro · 0 = muy inseguro',val:function(c){return c.hr?c.hs:null},raw:function(c){return c.h==null?'':fmt(c.h,1)+' homicidios por 100.000 hab. ('+(c.hn>1?'media '+c.hy:'solo dato de '+c.hy)+')'},lv:LV(['Muy alta','Alta','Media','Baja','Muy baja'])},
- w:{t:'Internet',ic:'📶',d:'% de personas que usan internet',val:function(c){return c.ws},raw:function(c){return c.wy?'Dato de '+c.wy:''},lv:LV(['Excelente','Bueno','Medio','Bajo','Muy bajo'])},
- g:{t:'Economía',ic:'📈',d:'100 = país muy rico · 0 = muy pobre',val:function(c){return c.gs},raw:function(c){return c.g==null?'':fmt(c.g)+' $ por persona al año (PPA)'+(c.gy?' · '+c.gy:'')},lv:LV(['Muy alta','Alta','Media','Baja','Muy baja'])},
- x:{t:'Estabilidad de precios',ic:'🔥',d:'100 = precios estables · 0 = inflación muy alta',val:function(c){return c.xs},raw:function(c){return c.x==null?'':'Inflación: '+fmt(c.x,1)+'% al año'+(c.xy?' · '+c.xy:'')},lv:LV(['Muy estable','Estable','Regular','Inestable','Muy inestable'])}
+ p:{t:'Precios',ic:'💰',d:'Más alto = más barato',val:function(c){return c.ps},lv:LV(['Muy barato','Barato','Normal','Caro','Muy caro'])},
+ h:{t:'Seguridad',ic:'🛡️',d:'Más alto = más seguro',val:function(c){return c.hr?c.hs:null},lv:LV(['Muy seguro','Seguro','Normal','Poco seguro','Inseguro'])},
+ w:{t:'Internet',ic:'📶',d:'Cuánta gente usa internet',val:function(c){return c.ws},lv:LV(['Excelente','Bueno','Normal','Bajo','Muy bajo'])},
+ g:{t:'Economía',ic:'📈',d:'Más alto = país más rico',val:function(c){return c.gs},lv:LV(['Muy rico','Rico','Medio','Pobre','Muy pobre'])},
+ x:{t:'Precios estables',ic:'🔥',d:'Más alto = los precios suben menos',val:function(c){return c.xs},lv:LV(['Muy estables','Estables','Normal','Suben mucho','Suben muchísimo'])},
+ n:{t:'Nota viajera',ic:'⭐',d:'La media de todo',val:function(c){return c.nt},lv:LV(['Excelente','Muy buena','Buena','Regular','Baja'])}
 };
-Object.keys(M).forEach(function(k){M[k].unit='/100';M[k].max=100});
 function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 var ALIAS={'eeuu':'USA','ee uu':'USA','usa':'USA','eua':'USA','estados unidos de america':'USA','uk':'GBR','inglaterra':'GBR','gran bretana':'GBR','escocia':'GBR','gales':'GBR','holanda':'NLD','corea':'KOR','emiratos':'ARE','dubai':'ARE','republica checa':'CZE','bosnia':'BIH','macedonia':'MKD','birmania':'MMR','persia':'IRN','kirguizistan':'KGZ','kazajstan':'KAZ','kazakhstan':'KAZ'};
 D.forEach(function(c){c.k=norm(c.n)});
@@ -206,78 +219,78 @@ function search(q){q=norm(q);if(!q)return[];var out=[],seen={};function add(c){i
  D.forEach(function(c){if(c.k.indexOf(q)===0)add(c)});
  D.forEach(function(c){if((' '+c.k).indexOf(' '+q)>=0)add(c)});
  D.forEach(function(c){if(c.k.indexOf(q)>=0)add(c)});return out}
-var A='MEX',B='ESP',T='b';
-try{var sv=JSON.parse(localStorage.getItem('bv-cmp')||'null');if(sv&&BY[sv[0]]&&BY[sv[1]]){A=sv[0];B=sv[1]}}catch(e){}
-var qs=new URLSearchParams(location.search);if(BY[qs.get('a')])A=qs.get('a');if(BY[qs.get('b')])B=qs.get('b');
-var slotA=document.querySelector('.slot[data-s="a"]'),slotB=document.querySelector('.slot[data-s="b"]');
-function slotHTML(c,lb){return '<span class="lb">'+lb+'</span><div class="fl">'+c.f+'</div><h2>'+esc(c.n)+'</h2>'+(c.nt!=null?'<div class="nota" title="Media de las puntuaciones"><b>'+c.nt+'</b>/100 nota viajera</div>':'')+'<div class="rg">'+esc(c.r)+(c.o?' · '+fmt(c.o/1e6,1)+' M hab.':'')+'</div>'+
- (c.v?(c.s?'<a class="been" href="blog/'+c.s+'.html">🥾 <b>Michelle ha estado aquí</b> · Ver guía</a>':'<span class="been">🥾 <b>Michelle ha estado aquí</b></span>'):'')}
-function setSlot(which,iso){if(!BY[iso])return;if(which==='a'){if(iso===B)B=A;A=iso}else{if(iso===A)A=B;B=iso}render()}
+// ---- estado: lista de 2 a 4 países ----
+var MAX=4,S=['MEX','ESP','VNM'],T=1;
+try{var sv=JSON.parse(localStorage.getItem('bv-cmp2')||'null');if(sv&&sv.length>=2&&sv.every(function(i){return BY[i]}))S=sv.slice(0,MAX)}catch(e){}
+var qs=new URLSearchParams(location.search);
+if(qs.get('c')){var l=qs.get('c').split(',').filter(function(i){return BY[i]});if(l.length>=2)S=l.slice(0,MAX)}
+else if(BY[qs.get('a')]&&BY[qs.get('b')])S=[qs.get('a'),qs.get('b')];
+function setAt(idx,iso){if(!BY[iso])return;var j=S.indexOf(iso);if(j>=0&&j!==idx){if(idx<S.length){S[j]=S[idx];S[idx]=iso}}else if(idx>=S.length){if(S.length<MAX)S.push(iso)}else S[idx]=iso;T=Math.min(idx,S.length-1);render()}
+function removeAt(idx){if(S.length<=2)return;S.splice(idx,1);T=Math.min(T,S.length-1);render()}
+function moveTo(from,to){if(from===to)return;var t=S[from];S[from]=S[to];S[to]=t;render()}
+var slots=document.getElementById('slots');
+function renderSlots(){var h=S.map(function(i,idx){var c=BY[i];return '<div class="slot'+(idx===T?' target':'')+'" data-x="'+idx+'" tabindex="0"><span class="lb">'+(idx===0?'Tu país':'País '+(idx+1))+'</span>'+(S.length>2?'<button type="button" class="rm" data-rm="'+idx+'" aria-label="Quitar '+esc(c.n)+'">×</button>':'')+
+ '<div class="fl">'+c.f+'</div><h2>'+esc(c.n)+'</h2>'+(c.nt!=null?'<div class="nota"><b>'+c.nt+'</b>/100</div>':'')+
+ (c.v?(c.s?'<a class="been" href="blog/'+c.s+'.html">🥾 Michelle estuvo aquí</a>':'<span class="been">🥾 Michelle estuvo aquí</span>'):'')+'</div>'}).join('');
+ if(S.length<MAX)h+='<div class="slot add'+(T>=S.length?' target':'')+'" data-x="'+S.length+'" tabindex="0"><div class="plus">＋</div><div>Añadir país</div></div>';
+ slots.innerHTML=h;slots.style.setProperty('--n',S.length<MAX?S.length+1:S.length)}
 function chips(){var q=document.getElementById('q2').value,arr=q?search(q).slice(0,40):D.filter(function(c){return c.v}).concat(['USA','CAN','JPN','THA','PRT','ITA','FRA','COL','PER','CHL','IND','IDN','AUS','GRC'].map(function(i){return BY[i]}).filter(function(c){return c&&!c.v}));
  document.getElementById('tray').innerHTML=arr.length?arr.map(function(c){return '<button type="button" class="chip'+(c.v?' v':'')+'" data-i="'+c.i+'">'+c.f+' '+esc(c.n)+'</button>'}).join(''):'<span class="na">No encuentro ese país. Prueba con otro nombre.</span>'}
 document.getElementById('q2').addEventListener('input',chips);
-document.getElementById('q2').addEventListener('keydown',function(e){if(e.key==='Enter'){var f=document.querySelector('#tray .chip');if(f){setSlot(T,f.dataset.i);this.value='';chips()}}});
-function markT(){slotA.classList.toggle('target',T==='a');slotB.classList.toggle('target',T==='b')}
+document.getElementById('q2').addEventListener('keydown',function(e){if(e.key==='Enter'){var f=document.querySelector('#tray .chip');if(f){setAt(T,f.dataset.i);this.value='';chips()}}});
+// ---- arrastrar y soltar (ratón y dedo) ----
 var drag=null,suppress=false;
-function startDrag(src,x,y){var g=src.cloneNode(true);g.classList.add('ghost');g.style.left=x+'px';g.style.top=y+'px';if(src.classList.contains('slot')){g.style.width='150px';g.style.minHeight='0'}document.body.appendChild(g);src.classList.add('dragging');drag={src:src,g:g};if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}}
+function startDrag(src,x,y){var g=src.cloneNode(true);g.classList.add('ghost');g.style.left=x+'px';g.style.top=y+'px';if(src.classList.contains('slot')){g.style.width='140px';g.style.minHeight='0'}document.body.appendChild(g);src.classList.add('dragging');drag={src:src,g:g};if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}}
 function overSlot(x,y){var el=document.elementFromPoint(x,y);return el&&el.closest('.slot')}
-function moveDrag(x,y){if(!drag)return;drag.g.style.left=x+'px';drag.g.style.top=y+'px';[slotA,slotB].forEach(function(s){s.classList.remove('over')});var o=overSlot(x,y);if(o&&o!==drag.src)o.classList.add('over')}
-function endDrag(x,y){if(!drag)return;var o=overSlot(x,y),src=drag.src;drag.g.remove();src.classList.remove('dragging');[slotA,slotB].forEach(function(s){s.classList.remove('over')});drag=null;
- if(!o)return;if(src.classList.contains('chip')){setSlot(o.dataset.s,src.dataset.i)}else if(o!==src){var t=A;A=B;B=t;render()}}
-var press=null;
-document.addEventListener('mousedown',function(e){var t=e.target.closest('.chip,.slot');if(!t||e.target.closest('a'))return;e.preventDefault();press={t:t,x:e.clientX,y:e.clientY,moved:false}});
+function clearOver(){[].forEach.call(slots.children,function(s){s.classList.remove('over')})}
+function moveDrag(x,y){if(!drag)return;drag.g.style.left=x+'px';drag.g.style.top=y+'px';clearOver();var o=overSlot(x,y);if(o&&o!==drag.src)o.classList.add('over')}
+function endDrag(x,y){if(!drag)return;var o=overSlot(x,y),src=drag.src;drag.g.remove();src.classList.remove('dragging');clearOver();drag=null;if(!o)return;
+ var to=+o.dataset.x;if(src.classList.contains('chip'))setAt(to,src.dataset.i);else if(to<S.length)moveTo(+src.dataset.x,to)}
+var press=null,tp=null;
+function draggable(t){return t&&!(t.classList.contains('add'))}
+document.addEventListener('mousedown',function(e){var t=e.target.closest('.chip,.slot');if(!draggable(t)||e.target.closest('a,.rm'))return;e.preventDefault();press={t:t,x:e.clientX,y:e.clientY,moved:false}});
 document.addEventListener('mousemove',function(e){if(!press)return;if(!drag&&Math.abs(e.clientX-press.x)+Math.abs(e.clientY-press.y)>6){startDrag(press.t,e.clientX,e.clientY);press.moved=true}moveDrag(e.clientX,e.clientY)});
 document.addEventListener('mouseup',function(e){if(press&&press.moved){endDrag(e.clientX,e.clientY);suppress=true;setTimeout(function(){suppress=false},0)}press=null});
-var tp=null;
-document.addEventListener('touchstart',function(e){var t=e.target.closest('.chip,.slot');if(!t||e.target.closest('a'))return;var p=e.touches[0];tp={t:t,x:p.clientX,y:p.clientY};tp.timer=setTimeout(function(){if(tp)startDrag(t,tp.x,tp.y)},220)},{passive:true});
+document.addEventListener('touchstart',function(e){var t=e.target.closest('.chip,.slot');if(!draggable(t)||e.target.closest('a,.rm'))return;var p=e.touches[0];tp={t:t,x:p.clientX,y:p.clientY};tp.timer=setTimeout(function(){if(tp)startDrag(t,tp.x,tp.y)},220)},{passive:true});
 document.addEventListener('touchmove',function(e){if(!tp)return;var p=e.touches[0];if(drag){e.preventDefault();tp.x=p.clientX;tp.y=p.clientY;moveDrag(p.clientX,p.clientY)}else if(Math.abs(p.clientX-tp.x)+Math.abs(p.clientY-tp.y)>10){clearTimeout(tp.timer);tp=null}},{passive:false});
 document.addEventListener('touchend',function(e){if(!tp)return;clearTimeout(tp.timer);if(drag){e.preventDefault();endDrag(tp.x,tp.y);suppress=true;setTimeout(function(){suppress=false},350)}tp=null});
 document.addEventListener('contextmenu',function(e){if(e.target.closest('.chip,.slot'))e.preventDefault()});
-document.getElementById('tray').addEventListener('click',function(e){if(suppress)return;var c=e.target.closest('.chip');if(!c)return;setSlot(T,c.dataset.i)});
-[slotA,slotB].forEach(function(s){s.addEventListener('click',function(e){if(suppress||e.target.closest('a'))return;T=s.dataset.s;markT();document.getElementById('q2').focus({preventScroll:true})})});
-document.getElementById('swap').addEventListener('click',function(){var t=A;A=B;B=t;render()});
-function pct(n){return fmt(Math.abs(n)*100)+'%'}
-function sentence(k,a,b){var m=M[k],va=m.val(a),vb=m.val(b),A_=esc(a.n),B_=esc(b.n);if(va==null||vb==null){return k==='h'?'👉 No comparo la seguridad: falta un dato fiable de uno de los dos países.':''}
- var d=vb-va,base=Math.abs(d)<8?'👉 <b>Muy parecidos</b>: '+B_+' '+vb+'/100 y '+A_+' '+va+'/100 (menos de 8 puntos de diferencia).':'👉 '+B_+' saca <b class="'+(d>0?'up':'dn')+'">'+vb+'/100</b> y '+A_+' '+va+'/100: <b class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+Math.abs(d)+' puntos</b>.';
- if(k==='p'&&a.p&&b.p){var r=b.p/a.p;base+=' Lo que en '+A_+' cuesta 100, en '+B_+' cuesta unos <b>'+fmt(100*r)+'</b>.'}
- return base}
-function cell(k,c,win){var m=M[k],v=m.val(c);
- if(v==null){if(k==='h'&&c.hs!=null)return '<div><div class="val" style="color:var(--mut)">'+c.hs+'<small>/100</small></div><div class="badge"><span class="dot" style="background:var(--mut)"></span>Dato poco fiable</div><div class="na" style="font-size:.8rem;margin-top:6px">País muy pequeño o con pocos años de datos: un solo caso cambia mucho la cifra. '+esc(m.raw(c))+'</div></div>';return '<div><div class="na">Sin datos recientes</div></div>'}
- var l=m.lv(v);
- return '<div'+(win?' class="win"':'')+'><div class="val">'+v+'<small>/100</small></div>'+
- '<div class="badge"><span class="dot" style="background:'+C[l[1]]+'"></span>'+l[0]+(win?' · ✓ mejor':'')+'</div>'+
- '<div class="bar"><i style="width:'+Math.max(3,v)+'%;background:'+C[l[1]]+'"></i></div><div class="na" style="font-size:.78rem;margin-top:6px">'+esc(m.raw(c))+'</div></div>'}
-function render(){
- var a=BY[A],b=BY[B];slotA.innerHTML=slotHTML(a,'Tu país');slotB.innerHTML=slotHTML(b,'Comparar con');markT();
- try{localStorage.setItem('bv-cmp',JSON.stringify([A,B]))}catch(e){}
- var h='';
- ['p','h','w','g','x'].forEach(function(k){var m=M[k],va=m.val(a),vb=m.val(b),wa=false,wb=false;
-  if(va!=null&&vb!=null&&Math.abs(va-vb)>=8){if(va>vb)wa=true;else wb=true}
-  var st=sentence(k,a,b),extra=st?'<div class="cmp">'+st+'</div>':'';
-  h+='<section class="metric"><div class="mh"><div class="ic">'+m.ic+'</div><div><h3>'+m.t+'</h3><p>'+m.d+'</p></div></div><div class="cols">'+cell(k,a,wa)+cell(k,b,wb)+'</div>'+extra+'</section>'});
- document.getElementById('cmp').innerHTML=h;calc();
- history.replaceState(null,'','?a='+A+'&b='+B);
-}
-function calc(){var a=BY[A],b=BY[B],amt=parseFloat(document.getElementById('amt').value)||0;
- document.getElementById('cA').textContent=a.n;
- if(a.p&&b.p){var r=b.p/a.p;document.getElementById('calcTxt').textContent='Compara tu gasto de cada mes en '+a.n+' con lo que necesitarías en '+b.n+' para vivir igual.';
-  document.getElementById('calcRes').innerHTML='…en '+esc(b.f+' '+b.n)+' necesitarías unos '+fmt(amt*r)+' para vivir igual.'}
- else{document.getElementById('calcTxt').textContent='';document.getElementById('calcRes').textContent='Sin datos de precios para uno de estos países.'}}
+// ---- tocar ----
+document.getElementById('tray').addEventListener('click',function(e){if(suppress)return;var c=e.target.closest('.chip');if(!c)return;setAt(T,c.dataset.i)});
+slots.addEventListener('click',function(e){if(suppress)return;var r=e.target.closest('.rm');if(r){removeAt(+r.dataset.rm);return}if(e.target.closest('a'))return;var s=e.target.closest('.slot');if(!s)return;T=+s.dataset.x;renderSlots();document.getElementById('q2').focus({preventScroll:true})});
+// ---- comparación ----
+function priceLine(base,c){if(!base.p||!c.p)return '';var r=c.p/base.p,v=Math.round(100*r);
+ if(r<0.97)return 'Si en '+esc(base.n)+' gastas <b>100</b>, en '+esc(c.n)+' gastarías unos <b class="up">'+v+'</b> por lo mismo. <b class="up">'+Math.round((1-r)*100)+'% más barato.</b>';
+ if(r>1.03)return 'Si en '+esc(base.n)+' gastas <b>100</b>, en '+esc(c.n)+' gastarías unos <b class="dn">'+v+'</b> por lo mismo. <b class="dn">'+Math.round((r-1)*100)+'% más caro.</b>';
+ return 'Precios casi iguales que en '+esc(base.n)+'.'}
+function metric(k){var m=M[k],vals=S.map(function(i){return m.val(BY[i])}),ok=vals.filter(function(v){return v!=null});
+ var best=ok.length>1?Math.max.apply(null,ok):null,second=ok.length>1?ok.slice().sort(function(a,b){return b-a})[1]:null,lead=best!=null&&best-second>=8;
+ var rows=S.map(function(i,idx){var c=BY[i],v=vals[idx];
+  if(v==null)return '<div class="mr"><span class="mn">'+c.f+' '+esc(c.n)+'</span><span class="na">'+(k==='h'?'Sin dato fiable':'Sin datos')+'</span></div>';
+  var l=m.lv(v),win=lead&&v===best;
+  return '<div class="mr'+(win?' best':'')+'"><span class="mn">'+c.f+' '+esc(c.n)+'</span><span class="mb"><span class="bar"><i style="width:'+Math.max(3,v)+'%;background:'+C[l[1]]+'"></i></span></span><span class="ms"><b>'+v+'</b><small>/100</small></span><span class="ml" style="color:'+C[l[1]]+'">'+l[0]+(win?' 🏆':'')+'</span>'+
+  (k==='p'&&idx>0?'<span class="mx">'+priceLine(BY[S[0]],c)+'</span>':'')+'</div>'}).join('');
+ return '<section class="metric"><div class="mh"><div class="ic">'+m.ic+'</div><div><h3>'+m.t+'</h3><p>'+m.d+'</p></div></div>'+rows+'</section>'}
+function render(){renderSlots();
+ try{localStorage.setItem('bv-cmp2',JSON.stringify(S))}catch(e){}
+ document.getElementById('cmp').innerHTML=['n','p','h','w','g','x'].map(metric).join('');
+ calc();history.replaceState(null,'','?c='+S.join(','))}
+function calc(){var a=BY[S[0]],amt=parseFloat(document.getElementById('amt').value)||0;document.getElementById('cA').textContent=a.n;
+ document.getElementById('calcRes').innerHTML=S.slice(1).map(function(i){var c=BY[i];return '<div class="res">'+c.f+' '+esc(c.n)+': <b>'+(a.p&&c.p?fmt(amt*c.p/a.p):'—')+'</b></div>'}).join('')}
 document.getElementById('amt').addEventListener('input',calc);
-// ranking
-M.n={t:'Nota viajera',val:function(c){return c.nt},unit:'/100',max:100,lv:LV(['Excelente','Buena','Regular','Baja','Muy baja'])};var K='n',shown=25;
-function list(){var m=M[K],q=document.getElementById('q').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),only=document.getElementById('onlyV').checked;
- var arr=D.filter(function(c){return m.val(c)!=null&&(!only||c.v)&&(!q||c.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').indexOf(q)>=0)});
- var R=function(c){var v=m.val(c);return m.rk?m.rk(v):v};arr.sort(function(x,y){return m.low?R(x)-R(y):R(y)-R(x)});
- var max=Math.max.apply(null,arr.map(function(c){return m.val(c)}).concat([1]));
- document.getElementById('list').innerHTML=arr.slice(0,shown).map(function(c,i){var v=m.val(c),l=m.lv(v),f=Math.min(1,Math.max(0,v)/(m.low?m.max:max)),pct=Math.max(4,(m.inv?1-f:f)*100);
-  return '<button class="li" data-i="'+c.i+'"><span class="rk">'+(i+1)+'</span><span class="nm">'+c.f+' '+esc(c.n)+(c.v?' <small>🥾</small>':'')+'</span><span class="bv"><span class="bar"><i style="width:'+Math.min(100,pct)+'%;background:'+C[l[1]]+'"></i></span>'+fmt(v,m.dec)+m.unit+'</span></button>'}).join('')||'<div class="li">Sin resultados</div>';
+// ---- ranking ----
+var K='n',shown=25;
+function list(){var m=M[K],q=norm(document.getElementById('q').value),only=document.getElementById('onlyV').checked;
+ var arr=D.filter(function(c){return m.val(c)!=null&&(!only||c.v)&&(!q||c.k.indexOf(q)>=0)});
+ arr.sort(function(x,y){return m.val(y)-m.val(x)});
+ document.getElementById('list').innerHTML=arr.slice(0,shown).map(function(c,i){var v=m.val(c),l=m.lv(v);
+  return '<button class="li" data-i="'+c.i+'"><span class="rk">'+(i+1)+'</span><span class="nm">'+c.f+' '+esc(c.n)+(c.v?' <small>🥾</small>':'')+'</span><span class="bv"><span class="bar"><i style="width:'+Math.max(3,v)+'%;background:'+C[l[1]]+'"></i></span>'+v+'</span></button>'}).join('')||'<div class="li">Sin resultados</div>';
  document.getElementById('more').hidden=arr.length<=shown}
 document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;K=b.dataset.k;shown=25;[].forEach.call(this.children,function(x){x.className=x===b?'on':''});list()});
 document.getElementById('q').addEventListener('input',function(){shown=25;list()});
 document.getElementById('onlyV').addEventListener('change',function(){shown=25;list()});
 document.getElementById('more').addEventListener('click',function(){shown+=25;list()});
-document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest('.li');if(!b||!b.dataset.i)return;B=b.dataset.i;render();document.querySelector('.slots').scrollIntoView({behavior:'smooth'})});
+document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest('.li');if(!b||!b.dataset.i)return;setAt(S.length<MAX?S.length:S.length-1,b.dataset.i);slots.scrollIntoView({behavior:'smooth'})});
 document.getElementById('y').textContent=new Date().getFullYear();
 render();list();chips();
 (function(){var h=document.querySelector('header'),b=h.querySelector('.menu-btn');b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'})})();
