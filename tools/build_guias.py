@@ -305,10 +305,64 @@ page("viajar-solo-con-equipaje-de-mano", "Cómo viajar solo con equipaje de mano
      image="malasia-kuala-lumpur-torres-petronas-botas",
      related=["que-llevar-en-la-mochila-de-viaje", "se-puede-viajar-sin-dinero"])
 
+# ---------- Fronteras: preguntas que la gente hace a la IA ----------
+def qa_page(slug, data_file, title, h1, desc, lead, intro, image=None, related=()):
+    fp = os.path.join(os.path.dirname(__file__), data_file)
+    if not os.path.exists(fp):
+        return False
+    qs = json.load(open(fp, encoding="utf-8"))
+    body = ['<div class="box warn">⚠️ <b>Importante:</b> las reglas de entrada cambian y dependen de tu pasaporte. Esta información está comprobada en fuentes oficiales a diciembre de 2026, pero antes de viajar revisa siempre la web oficial del país o tu consulado.</div>', intro,
+            "<h2>Índice de preguntas</h2><ol class=\"toc\">" + "".join(f'<li><a href="#p{i}">{E(q["pregunta"])}</a></li>' for i, q in enumerate(qs, 1)) + "</ol>"]
+    for i, q in enumerate(qs, 1):
+        src = " · ".join(f'<a href="{E(u)}" rel="noopener" target="_blank">{E(dom(u))}</a>' for u in q["fuentes"])
+        body.append(f'<h2 id="p{i}">{E(q["pregunta"])}</h2><p>{E(q["respuesta"])}</p><p class="fx" style="font-size:.82rem;color:var(--mut);overflow-wrap:anywhere">Fuentes: {src}</p>')
+    path = f"guias/{slug}.html"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "FAQPage", "name": h1, "inLanguage": "es", "author": AUTHOR, "url": f"{SITE}/{path}",
+         "mainEntity": [{"@type": "Question", "name": q["pregunta"], "acceptedAnswer": {"@type": "Answer", "text": q["respuesta"],
+                          "citation": q["fuentes"]}} for q in qs]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Guías prácticas", "item": f"{SITE}/guias/"},
+            {"@type": "ListItem", "position": 3, "name": h1, "item": f"{SITE}/{path}"}]}]}
+    o = [head(title, desc, path, ld, image), '<main class="w">',
+         f'<p class="crumbs"><a href="../index.html">Inicio</a> › <a href="index.html">Guías prácticas</a> › {E(h1)}</p>',
+         f"<h1>{E(h1)}</h1>",
+         f'<p class="crumbs" style="margin-top:0">Por <b>Michelle</b> · Botas Viajeras · Actualizado: diciembre de 2026</p>',
+         f'<p class="lead">{lead}</p>']
+    if image:
+        o.append(f"<figure>{img(image, h1, eager=True)}</figure>")
+    o += body
+    rel = [r for r in related if r in GUIAS_META]
+    if rel:
+        o.append('<h2>Sigue leyendo</h2><ul>' + "".join(f'<li><a href="{r}.html">{E(GUIAS_META[r][0])}</a></li>' for r in rel) + "</ul>")
+    o.append(SOURCE + "</main>" + FOOT)
+    open(os.path.join(OUT, slug + ".html"), "w", encoding="utf-8").write("\n".join(o))
+    return True
+
+if os.path.exists(os.path.join(os.path.dirname(__file__), "fronteras_europa.json")):
+    meta("entrar-a-europa-preguntas", "Entrar a Europa: billete de vuelta, 90 días, ETIAS y más", "Preguntas reales sobre la frontera de España y Schengen, con fuentes oficiales.")
+    qa_page("entrar-a-europa-preguntas", "fronteras_europa.json",
+        "Entrar a Europa y España: billete de vuelta, 90 días, ETIAS, EES | Botas Viajeras",
+        "Entrar a Europa: billete de vuelta, 90 días, ETIAS y más",
+        "¿Me piden billete de vuelta en España? ¿Cómo funciona la regla de 90/180 días? ¿Qué es ETIAS y el EES? Respuestas claras con fuentes oficiales.",
+        LEAD + "Estas son las dudas que más me preguntan antes de viajar a Europa, y las que mucha gente le pregunta a la inteligencia artificial. Las respondo claro y con fuentes oficiales.",
+        "<p>Piensa en la frontera como en la puerta de una casa: el policía puede pedirte que demuestres que vas de visita, que tienes dónde dormir, con qué pagar y cuándo te vas.</p>",
+        image="botas-viajeras-mura-iglesia-romanica", related=["webs-falsas-visas", "registro-de-extranjeros", "paises-baratos-de-europa"])
+if os.path.exists(os.path.join(os.path.dirname(__file__), "fronteras_mundo.json")):
+    meta("visas-y-fronteras-preguntas", "Visas y fronteras: ¿puedo entrar?, billete de salida y más", "Preguntas reales sobre visas, billete de salida y pasaporte en América y Asia, con fuentes oficiales.")
+    qa_page("visas-y-fronteras-preguntas", "fronteras_mundo.json",
+        "¿Puedo entrar? Visas, billete de salida y pasaporte: preguntas | Botas Viajeras",
+        "Visas y fronteras: ¿puedo entrar?, billete de salida y más",
+        "¿Necesito billete de salida? ¿Visa para Canadá, EE. UU., Japón o el Sudeste Asiático con pasaporte mexicano? Regla de 6 meses y más, con fuentes oficiales.",
+        LEAD + "Antes de cada viaje me hago las mismas preguntas: ¿puedo entrar?, ¿me pedirán billete de salida?, ¿mi pasaporte vale? Aquí tienes las respuestas con fuentes oficiales.",
+        "<p>Muchas veces quien te pide el billete de salida no es el país, sino la aerolínea antes de embarcar: si no cumples los requisitos del destino, no te deja subir.</p>",
+        image="vietnam-saigon-oficina-correos-botas-viajeras", related=["webs-falsas-visas", "entrar-a-europa-preguntas"])
+
 # ---------- Índice ----------
 groups = [("Ahorra en tu viaje", ["se-puede-viajar-sin-dinero", "como-empezar-a-viajar-con-poco-dinero", "del-aeropuerto-al-centro-barato", "transporte-publico-barato", "museos-y-lugares-gratis", "viajar-solo-con-equipaje-de-mano"]),
           ("Elige destino", ["paises-baratos-para-viajar", "paises-baratos-de-europa", "destinos-poco-conocidos", "mejor-epoca-para-viajar"]),
-          ("Prepárate", ["viajar-sola-por-primera-vez", "que-llevar-en-la-mochila-de-viaje", "webs-falsas-visas", "registro-de-extranjeros"])]
+          ("Prepárate", [g for g in ["entrar-a-europa-preguntas", "visas-y-fronteras-preguntas"] if g in GUIAS_META] + ["viajar-sola-por-primera-vez", "que-llevar-en-la-mochila-de-viaje", "webs-falsas-visas", "registro-de-extranjeros"])]
 ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guías prácticas de Botas Viajeras", "url": f"{SITE}/guias/",
       "author": AUTHOR, "hasPart": [{"@type": "Article", "name": GUIAS_META[s][0], "url": f"{SITE}/guias/{s}.html"} for s in GUIAS_META]}
 o = [head("Guías prácticas para viajar barato | Botas Viajeras", "Guías prácticas para viajar con poco dinero: países baratos, transporte, museos gratis, visas, mochila y más.", "guias/", ld),
