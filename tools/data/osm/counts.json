@@ -1,0 +1,20 @@
+{
+"ABW": {
+"ok": 1,
+"hostels": 0,
+"stations": 0,
+"date": "2026-12-02"
+},
+"AFG": {
+"ok": 1,
+"hostels": 14,
+"stations": 12,
+"date": "2026-12-02"
+},
+"AGO": {
+"ok": 1,
+"hostels": 31,
+"stations": 165,
+"date": "2026-12-02"
+}
+}

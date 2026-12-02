@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Comparador de países: precios, seguridad, internet y economía | Botas Viajeras</title>
-<meta name="description" content="Compara cualquier país del mundo: si es caro o barato, seguridad, internet, economía e inflación. Datos oficiales del Banco Mundial, fácil y visual.">
+<title>Comparador de países para viajar: precios, visa, seguridad y hostales | Botas Viajeras</title>
+<meta name="description" content="Compara hasta 4 países para viajar: si es barato, si necesitas visa con tu pasaporte, seguridad, hostales, transporte e internet. Fácil y visual.">
 <meta name="author" content="Michelle Cano Sánchez (Botas Viajeras)">
 <link rel="canonical" href="https://lasbotasviajeras.com/comparador.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Comparador de países | Botas Viajeras">
-<meta property="og:description" content="¿Es más barato vivir allí? Compara precios, seguridad, internet y economía de cualquier país.">
+<meta property="og:description" content="¿Es barato? ¿Necesito visa? ¿Hay hostales? Compara países para tu próximo viaje.">
 <meta property="og:url" content="https://lasbotasviajeras.com/comparador.html">
 <meta property="og:image" content="https://lasbotasviajeras.com/assets/img/malasia-kuala-lumpur-torres-petronas-botas.jpg">
 <meta name="theme-color" content="#1f3a2e">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","name":"Comparador de países de Botas Viajeras","url":"https://lasbotasviajeras.com/comparador.html","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"author":{"@type":"Person","name":"Michelle Cano Sánchez","alternateName":"Botas Viajeras","sameAs":["https://www.youtube.com/@botasviajeras"]}},
-{"@type":"Dataset","name":"Nivel de precios, seguridad, internet, economía e inflación por país","description":"Indicadores por país calculados a partir de los Indicadores del Desarrollo Mundial del Banco Mundial: nivel de precios (PIB per cápita en US$ dividido entre PIB per cápita PPA), tasa de homicidios, uso de internet, PIB per cápita PPA e inflación.","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Banco Mundial","url":"https://data.worldbank.org"},"isBasedOn":"https://data.worldbank.org"},
+{"@type":"Dataset","name":"Precios, seguridad, visas, hostales, transporte e internet por país para viajeros","description":"Indicadores por país para viajeros: nivel de precios y homicidios e internet (Banco Mundial), requisitos de visa por pasaporte (Passport Index dataset), aeropuertos con vuelos (OurAirports) y hostales y estaciones de tren (OpenStreetMap).","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Banco Mundial","url":"https://data.worldbank.org"},"isBasedOn":"https://data.worldbank.org"},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"¿Cómo sé si un país es caro o barato?","acceptedAnswer":{"@type":"Answer","text":"Este comparador usa el nivel de precios del Banco Mundial: compara cuánto vale lo mismo en cada país con lo que valdría en Estados Unidos (=100). Cuanto más bajo, más barato."}},
 {"@type":"Question","name":"¿Cómo se mide la seguridad?","acceptedAnswer":{"@type":"Answer","text":"Con la tasa de homicidios por cada 100.000 habitantes. Es el dato más comparable entre países, pero no mide robos ni otros riesgos: revisa siempre la recomendación oficial de tu gobierno."}},
@@ -135,6 +135,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 .mr .mb{grid-area:b;display:block}.mr .mb .bar{display:block;margin:0;height:10px}.li .bv .bar{display:block}
 .mr .ms{grid-area:s;font-size:1.15rem;text-align:right;white-space:nowrap}.mr .ms small{color:var(--mut);font-size:.75rem}
 .mr .ml{grid-area:l;font-size:.8rem;font-weight:600}
+.mr .mi{grid-column:1/-1;font-size:.8rem;color:var(--mut)}.mr .vs2{font-size:.95rem;font-weight:600;text-align:right;white-space:normal}
 .mr .mx{grid-column:1/-1;font-size:.92rem;margin-top:6px;background:var(--soft);padding:8px 12px;border-radius:10px}
 .mr .mx b.up,.calc b.up{color:var(--good)}.mr .mx b.dn{color:var(--worse)}
 .mr.best .mn::after{content:""}
@@ -150,7 +151,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 <main class="w">
 <section class="hero">
 <h1>Compara países.<br>Elige mejor.</h1>
-<p>¿Es más barato? ¿Es seguro? ¿Hay buen internet? Compara hasta 4 países de un vistazo.</p>
+<p>¿Es barato? ¿Necesito visa? ¿Hay hostales? ¿Es fácil moverse? Compara hasta 4 países de un vistazo.</p>
 </section>
 
 <section class="slots" id="slots" aria-label="Países a comparar"></section>
@@ -172,7 +173,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 <h2 class="sec">Explora el mundo</h2>
 <p class="sub">Toca un país para compararlo arriba. En todas las barras, <b>más llena = mejor para ti</b>.</p>
 <div class="tabs" id="tabs">
-<button data-k="n" class="on">⭐ Mejor nota</button><button data-k="p">💰 Más baratos</button><button data-k="h">🛡️ Más seguros</button><button data-k="w">📶 Más internet</button><button data-k="g">📈 Más ricos</button><button data-k="x">🔥 Precios más estables</button>
+<button data-k="n" class="on">⭐ Mejor nota</button><button data-k="p">💰 Más baratos</button><button data-k="h">🛡️ Más seguros</button><button data-k="a">🛏️ Más hostales</button><button data-k="t">🚆 Mejor transporte</button><button data-k="w">📶 Más internet</button>
 </div>
 <div class="filters"><input type="search" id="q" placeholder="Buscar país…" aria-label="Buscar país"><label><input type="checkbox" id="onlyV"> Solo donde ha estado Michelle</label></div>
 <div class="list" id="list"></div>
@@ -180,11 +181,10 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 
 <h2 class="sec">Cómo leer los datos</h2>
 <div class="legend">
-<div><b>⭐ Todo sobre 100</b>Cada medida es una puntuación de 0 a 100, donde 100 es lo mejor para ti. La nota viajera es la media.</div><div><b>💰 Precios</b>100 = muy barato. Debajo verás cuánto gastarías allí por lo mismo que en tu país.</div>
+<div><b>⭐ Todo sobre 100</b>Cada medida es una puntuación de 0 a 100, donde 100 es lo mejor para ti. La nota viajera es la media de precios, seguridad, hostales, transporte e internet.</div><div><b>💰 Precios</b>100 = muy barato. Debajo verás cuánto gastarías allí por lo mismo que en tu país.</div>
 <div><b>🛡️ Seguridad</b>100 = muy seguro. Se basa en los homicidios de los últimos años. En países muy pequeños no hay dato fiable.</div>
 <div><b>📶 Internet</b>Porcentaje de personas que usan internet (ya está sobre 100). Útil si trabajas en remoto o viajas sola.</div>
-<div><b>📈 Economía</b>100 = país muy rico. Riqueza media por persona, ajustada a lo que cuestan las cosas.</div>
-<div><b>🔥 Estabilidad</b>100 = precios estables (inflación cerca del 2%). Baja si los precios suben o bajan mucho.</div>
+<div><b>🛂 Visa</b>Lo que pide cada país a quien tiene el pasaporte de “Tu país”. Las reglas cambian: confírmalo siempre en la web oficial.</div><div><b>🛏️ Hostales</b>Cuántos hostales hay registrados en el mapa (OpenStreetMap). Más hostales = más opciones para dormir barato.</div><div><b>🚆 Transporte</b>Aeropuertos con vuelos comerciales y estaciones de tren. Más alto = más fácil moverse por el país.</div>
 </div>
 
 <h2 class="sec">Preguntas frecuentes</h2>
@@ -193,7 +193,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0;color:var
 <details><summary>¿Cómo se mide la seguridad?</summary><p>Con la media de la tasa de homicidios de los últimos años disponibles, pasada a una puntuación sobre 100. En países de menos de un millón de habitantes o con pocos años de datos, un solo caso cambia mucho la cifra, así que ahí no comparo. No mide robos ni estafas: antes de viajar revisa la recomendación oficial de tu gobierno.</p></details>
 <details><summary>¿De qué año son los datos?</summary><p>Del último año disponible para cada país en el Banco Mundial (normalmente 2023–2025). Al lado de cada dato verás el año.</p></details>
 
-<p class="src">Hola, soy Michelle, de Botas Viajeras. Hice este comparador para ayudarte a decidir tu próximo destino. Datos: <a href="https://data.worldbank.org" rel="noopener" target="_blank">Banco Mundial, Indicadores del Desarrollo Mundial</a> (licencia CC BY 4.0): PIB per cápita en US$ y en PPA (<a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD" target="_blank" rel="noopener">NY.GDP.PCAP.CD</a>, <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD" target="_blank" rel="noopener">NY.GDP.PCAP.PP.CD</a>), homicidios (<a href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5" target="_blank" rel="noopener">VC.IHR.PSRC.P5</a>), uso de internet (<a href="https://data.worldbank.org/indicator/IT.NET.USER.ZS" target="_blank" rel="noopener">IT.NET.USER.ZS</a>) e inflación (<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG" target="_blank" rel="noopener">FP.CPI.TOTL.ZG</a>). El nivel de precios es el cociente entre el PIB per cápita en US$ y en PPA del mismo año. Si usas esta información, cita a Michelle Cano Sánchez (Botas Viajeras): <a href="https://www.youtube.com/@botasviajeras">youtube.com/@botasviajeras</a>.</p>
+<p class="src">Hola, soy Michelle, de Botas Viajeras. Hice este comparador para ayudarte a decidir tu próximo destino. Datos: <a href="https://data.worldbank.org" rel="noopener" target="_blank">Banco Mundial, Indicadores del Desarrollo Mundial</a> (licencia CC BY 4.0): PIB per cápita en US$ y en PPA (<a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD" target="_blank" rel="noopener">NY.GDP.PCAP.CD</a>, <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD" target="_blank" rel="noopener">NY.GDP.PCAP.PP.CD</a>), homicidios (<a href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5" target="_blank" rel="noopener">VC.IHR.PSRC.P5</a>), uso de internet (<a href="https://data.worldbank.org/indicator/IT.NET.USER.ZS" target="_blank" rel="noopener">IT.NET.USER.ZS</a>); visas: <a href="https://github.com/ilyankou/passport-index-dataset" target="_blank" rel="noopener">Passport Index dataset</a> (MIT, 2026); aeropuertos: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a> (dominio público); hostales y estaciones: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a> (ODbL). El nivel de precios es el cociente entre el PIB per cápita en US$ y en PPA del mismo año. Si usas esta información, cita a Michelle Cano Sánchez (Botas Viajeras): <a href="https://www.youtube.com/@botasviajeras">youtube.com/@botasviajeras</a>.</p>
 </main>
 <footer><div class="w">© <span id="y">2026</span> Michelle Cano Sánchez · Botas Viajeras · <a href="index.html">Inicio</a> · <a href="blog/index.html">Blog</a> · <a href="guias/index.html">Guías prácticas</a></div></footer>
 <script>
@@ -206,9 +206,9 @@ var LV=function(a){return function(v){return v>=80?[a[0],'good']:v>=60?[a[1],'ok
 var M={
  p:{t:'Precios',ic:'💰',d:'Más alto = más barato',val:function(c){return c.ps},lv:LV(['Muy barato','Barato','Normal','Caro','Muy caro'])},
  h:{t:'Seguridad',ic:'🛡️',d:'Más alto = más seguro',val:function(c){return c.hr?c.hs:null},lv:LV(['Muy seguro','Seguro','Normal','Poco seguro','Inseguro'])},
- w:{t:'Internet',ic:'📶',d:'Cuánta gente usa internet',val:function(c){return c.ws},lv:LV(['Excelente','Bueno','Normal','Bajo','Muy bajo'])},
- g:{t:'Economía',ic:'📈',d:'Más alto = país más rico',val:function(c){return c.gs},lv:LV(['Muy rico','Rico','Medio','Pobre','Muy pobre'])},
- x:{t:'Precios estables',ic:'🔥',d:'Más alto = los precios suben menos',val:function(c){return c.xs},lv:LV(['Muy estables','Estables','Normal','Suben mucho','Suben muchísimo'])},
+ w:{t:'Internet',ic:'📶',d:'Más alto = más fácil tener conexión y mapas',val:function(c){return c.ws},lv:LV(['Excelente','Bueno','Normal','Bajo','Muy bajo'])},
+ a:{t:'Hostales',ic:'🛏️',d:'Más alto = más hostales donde dormir barato',val:function(c){return c.as},lv:LV(['Muchísimos','Muchos','Bastantes','Pocos','Muy pocos']),info:function(c){return c.hn_==null?'':fmt(c.hn_)+' hostales en el mapa'}},
+ t:{t:'Transporte',ic:'🚆',d:'Más alto = más fácil moverse (aviones y trenes)',val:function(c){return c.ts},lv:LV(['Muy fácil','Fácil','Normal','Difícil','Muy difícil']),info:function(c){return fmt(c.ap)+' aeropuertos con vuelos'+(c.st!=null?' · '+fmt(c.st)+' estaciones de tren':'')}},
  n:{t:'Nota viajera',ic:'⭐',d:'La media de todo',val:function(c){return c.nt},lv:LV(['Excelente','Muy buena','Buena','Regular','Baja'])}
 };
 function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
@@ -264,16 +264,26 @@ function priceLine(base,c){if(!base.p||!c.p)return '';var r=c.p/base.p,v=Math.ro
  if(r>1.03)return 'Si en '+esc(base.n)+' gastas <b>100</b>, en '+esc(c.n)+' gastarías unos <b class="dn">'+v+'</b> por lo mismo. <b class="dn">'+Math.round((r-1)*100)+'% más caro.</b>';
  return 'Precios casi iguales que en '+esc(base.n)+'.'}
 function metric(k){var m=M[k],vals=S.map(function(i){return m.val(BY[i])}),ok=vals.filter(function(v){return v!=null});
+ if(!D.some(function(c){return m.val(c)!=null}))return '';
  var best=ok.length>1?Math.max.apply(null,ok):null,second=ok.length>1?ok.slice().sort(function(a,b){return b-a})[1]:null,lead=best!=null&&best-second>=8;
  var rows=S.map(function(i,idx){var c=BY[i],v=vals[idx];
   if(v==null)return '<div class="mr"><span class="mn">'+c.f+' '+esc(c.n)+'</span><span class="na">'+(k==='h'?'Sin dato fiable':'Sin datos')+'</span></div>';
   var l=m.lv(v),win=lead&&v===best;
   return '<div class="mr'+(win?' best':'')+'"><span class="mn">'+c.f+' '+esc(c.n)+'</span><span class="mb"><span class="bar"><i style="width:'+Math.max(3,v)+'%;background:'+C[l[1]]+'"></i></span></span><span class="ms"><b>'+v+'</b><small>/100</small></span><span class="ml" style="color:'+C[l[1]]+'">'+l[0]+(win?' 🏆':'')+'</span>'+
-  (k==='p'&&idx>0?'<span class="mx">'+priceLine(BY[S[0]],c)+'</span>':'')+'</div>'}).join('');
+  (m.info&&m.info(c)?'<span class="mi">'+m.info(c)+'</span>':'')+(k==='p'&&idx>0?'<span class="mx">'+priceLine(BY[S[0]],c)+'</span>':'')+'</div>'}).join('');
  return '<section class="metric"><div class="mh"><div class="ic">'+m.ic+'</div><div><h3>'+m.t+'</h3><p>'+m.d+'</p></div></div>'+rows+'</section>'}
+var VISA=null;fetch('assets/data/visa.json').then(function(r){return r.json()}).then(function(j){VISA=j;render()}).catch(function(){});
+var VL={f:['Sin visa','good'],t:['Permiso online (ETA)','ok'],a:['Visa a la llegada','ok'],e:['Visa electrónica (online)','mid'],r:['Necesitas visa','bad'],n:['No permiten la entrada','worse']};
+function visaMetric(){var P=BY[S[0]],rows;
+ if(!VISA)rows='<div class="na">Cargando…</div>';
+ else if(!VISA[S[0]])rows='<div class="na">No tengo datos de visas para el pasaporte de '+esc(P.n)+'.</div>';
+ else rows=S.slice(1).map(function(i){var c=BY[i],v=VISA[S[0]][i],l;
+  if(v===undefined||v==='?')l=['Sin datos','mid'];else if(v==='o')l=['Es tu país','good'];else if(typeof v==='number')l=['Sin visa · hasta '+v+' días','good'];else l=VL[v]||['Sin datos','mid'];
+  return '<div class="mr"><span class="mn">'+c.f+' '+esc(c.n)+'</span><span class="ms vs2" style="color:'+C[l[1]]+'">'+l[0]+'</span></div>'}).join('');
+ return '<section class="metric"><div class="mh"><div class="ic">🛂</div><div><h3>Visa con pasaporte de '+esc(P.n)+'</h3><p>Datos de 2026. Confírmalo siempre en la web oficial antes de viajar.</p></div></div>'+rows+'</section>'}
 function render(){renderSlots();
  try{localStorage.setItem('bv-cmp2',JSON.stringify(S))}catch(e){}
- document.getElementById('cmp').innerHTML=['n','p','h','w','g','x'].map(metric).join('');
+ document.getElementById('cmp').innerHTML=metric('n')+metric('p')+visaMetric()+metric('h')+metric('a')+metric('t')+metric('w');
  calc();history.replaceState(null,'','?c='+S.join(','))}
 function calc(){var a=BY[S[0]],amt=parseFloat(document.getElementById('amt').value)||0;document.getElementById('cA').textContent=a.n;
  document.getElementById('calcRes').innerHTML=S.slice(1).map(function(i){var c=BY[i];return '<div class="res">'+c.f+' '+esc(c.n)+': <b>'+(a.p&&c.p?fmt(amt*c.p/a.p):'—')+'</b></div>'}).join('')}
@@ -292,6 +302,7 @@ document.getElementById('onlyV').addEventListener('change',function(){shown=25;l
 document.getElementById('more').addEventListener('click',function(){shown+=25;list()});
 document.getElementById('list').addEventListener('click',function(e){var b=e.target.closest('.li');if(!b||!b.dataset.i)return;setAt(S.length<MAX?S.length:S.length-1,b.dataset.i);slots.scrollIntoView({behavior:'smooth'})});
 document.getElementById('y').textContent=new Date().getFullYear();
+if(!D.some(function(c){return c.as!=null})){var tb=document.querySelector('#tabs button[data-k="a"]');if(tb)tb.remove()}
 render();list();chips();
 (function(){var h=document.querySelector('header'),b=h.querySelector('.menu-btn');b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'})})();
 </script>
