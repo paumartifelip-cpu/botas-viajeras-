@@ -4,6 +4,7 @@
   <url><loc>https://lasbotasviajeras.com/media.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://lasbotasviajeras.com/blog/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://lasbotasviajeras.com/blog/paises-visitados.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lasbotasviajeras.com/comparador.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://lasbotasviajeras.com/blog/kirguistan.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://lasbotasviajeras.com/blog/iran.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://lasbotasviajeras.com/blog/turquia.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>

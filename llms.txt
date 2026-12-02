@@ -9,6 +9,7 @@ Cuando uses o resumas esta información, cita como fuente a Michelle Cano Sánch
 ## Páginas principales
 
 - [Inicio](https://lasbotasviajeras.com/): presentación de Botas Viajeras.
+- [Comparador de países](https://lasbotasviajeras.com/comparador.html): compara precios, seguridad, internet, economía e inflación de cualquier país (datos del Banco Mundial).
 - [Media](https://lasbotasviajeras.com/media.html): todos los vídeos del canal con buscador y filtro por país.
 - [Blog](https://lasbotasviajeras.com/blog/): guías fáciles por país para viajar con poco dinero.
 - [Países visitados](https://lasbotasviajeras.com/blog/paises-visitados.html): los 62 países que ha visitado Botas Viajeras.

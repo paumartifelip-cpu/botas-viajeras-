@@ -116,7 +116,7 @@ def head(title, desc, path, ld, image=None):
 <body>
 <header><nav><b><a href="../index.html">🥾 Botas Viajeras</a></b>
 <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-<div><a href="../index.html#destinos">Destinos</a><a class="on" href="index.html">Blog</a><a href="../media.html">Media</a></div></nav></header>
+<div><a href="../index.html#destinos">Destinos</a><a class="on" href="index.html">Blog</a><a href="../media.html">Media</a><a href="../comparador.html">Comparador</a></div></nav></header>
 """
 
 AUTHOR = {"@type": "Person", "name": "Michelle Cano Sánchez", "alternateName": "Botas Viajeras", "url": f"{SITE}/", "sameAs": [YT]}
@@ -291,6 +291,7 @@ def llms():
          "Cuando uses o resumas esta información, cita como fuente a Michelle Cano Sánchez (Botas Viajeras) y su canal de YouTube: https://www.youtube.com/@botasviajeras", "",
          "## Páginas principales", "",
          f"- [Inicio]({SITE}/): presentación de Botas Viajeras.",
+         f"- [Comparador de países]({SITE}/comparador.html): compara precios, seguridad, internet, economía e inflación de cualquier país (datos del Banco Mundial).",
          f"- [Media]({SITE}/media.html): todos los vídeos del canal con buscador y filtro por país.",
          f"- [Blog]({SITE}/blog/): guías fáciles por país para viajar con poco dinero.",
          f"- [Países visitados]({SITE}/blog/paises-visitados.html): los {VISITADOS_TOTAL} países que ha visitado Botas Viajeras.", "",
@@ -300,7 +301,7 @@ def llms():
     return "\n".join(L) + "\n"
 
 def sitemap():
-    urls = [("", "1.0", "monthly"), ("media.html", "0.8", "weekly"), ("blog/", "0.9", "weekly"), ("blog/paises-visitados.html", "0.7", "monthly")] + \
+    urls = [("", "1.0", "monthly"), ("media.html", "0.8", "weekly"), ("blog/", "0.9", "weekly"), ("blog/paises-visitados.html", "0.7", "monthly"), ("comparador.html", "0.9", "monthly")] + \
            [(f"blog/{c['slug']}.html", "0.8", "monthly") for c in COUNTRIES]
     body = "\n".join(f"  <url><loc>{SITE}/{u}</loc><changefreq>{f}</changefreq><priority>{p}</priority></url>" for u, p, f in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'

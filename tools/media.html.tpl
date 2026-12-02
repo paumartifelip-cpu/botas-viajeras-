@@ -79,7 +79,7 @@ nav b a{display:inline-block;padding:10px 0}
 <header><div class="w"><nav>
 <b><a href="index.html">🥾 Botas Viajeras</a></b>
 <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-<div><a href="index.html#destinos">Destinos</a><a href="blog/index.html">Blog</a><a class="on" href="media.html">Media</a><a href="index.html#sobre-mi">Sobre mí</a></div>
+<div><a href="index.html#destinos">Destinos</a><a href="blog/index.html">Blog</a><a class="on" href="media.html">Media</a><a href="comparador.html">Comparador</a><a href="index.html#sobre-mi">Sobre mí</a></div>
 </nav></div></header>
 <main class="w">
 <h1>Media: todos los vídeos</h1>
