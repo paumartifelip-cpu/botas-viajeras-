@@ -496,3 +496,8 @@ COUNTRIES += [
             "Alquila una bici o una moto para recorrer el campo a tu ritmo."],
   alerta=None),
 ]
+
+# ---- Recomendación de Michelle para España: Too Good To Go ----
+for _c in COUNTRIES:
+    if _c["slug"] == "espana":
+        _c["consejos"].insert(0, "Mi app favorita para comer barato en España es Too Good To Go: restaurantes, panaderías y supermercados venden la comida que les sobra del día en un pack sorpresa por mucho menos de su precio. Por ejemplo, comida que vale unos 15 € te puede salir por unos 5 €. Ahorras y evitas que se tire comida.")

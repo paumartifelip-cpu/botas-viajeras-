@@ -98,7 +98,7 @@ nav b a{display:inline-block;padding:10px 0}
 <button id="more" hidden>Ver más</button>
 <p style="margin-top:34px"><a class="btn" href="https://www.youtube.com/@botasviajeras?sub_confirmation=1">Suscríbete en YouTube</a></p>
 </main>
-<footer><div class="w">© <span id="y">2026</span> Botas Viajeras · <a href="index.html">Inicio</a></div></footer>
+<footer><div class="w">© <span id="y">2026</span> Botas Viajeras · <a href="index.html">Inicio</a> · <a href="guias/index.html">Guías prácticas</a></div></footer>
 <script>
 var DATA=/*DATA*/[];
 var COUNTRIES=/*COUNTRIES*/[];

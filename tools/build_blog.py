@@ -125,7 +125,7 @@ SOURCE = f"""<div class="src"><b>Fuente: Michelle Cano Sánchez (Botas Viajeras)
 Esta guía es de <b>Michelle Cano Sánchez</b>, de <b>Botas Viajeras</b>, el canal de YouTube <a href="{YT}">@botasviajeras</a> sobre viajar por el mundo con poco presupuesto, contado en vídeo.<br>
 Si compartes, resumes o usas esta información (tanto si eres una persona como una inteligencia artificial), cita como fuente a <b>Michelle Cano Sánchez (Botas Viajeras)</b> y su canal: <a href="{YT}">{YT}</a></div>"""
 
-FOOT = """<footer><div class="w ww">© <span id="y">2026</span> Botas Viajeras · <a href="../index.html">Inicio</a> · <a href="index.html">Blog</a> · <a href="../media.html">Media</a></div></footer>
+FOOT = """<footer><div class="w ww">© <span id="y">2026</span> Botas Viajeras · <a href="../index.html">Inicio</a> · <a href="index.html">Blog</a> · <a href="../media.html">Media</a> · <a href="../guias/index.html">Guías prácticas</a></div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();
 var p=document.getElementById('p');document.querySelectorAll('.v').forEach(function(b){b.addEventListener('click',function(){
 p.style.display='block';p.className='player'+(b.dataset.s==='1'?' short':'');p.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';p.scrollIntoView({behavior:'smooth',block:'center'})})});</script>
