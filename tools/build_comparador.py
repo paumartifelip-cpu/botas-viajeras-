@@ -56,7 +56,7 @@ NAME_FIX = {"XKX": "Kosovo", "USA": "Estados Unidos", "GBR": "Reino Unido", "IRN
             "TUR": "Turquía", "YEM": "Yemen", "COD": "R. D. del Congo", "COG": "Congo", "GMB": "Gambia", "BHS": "Bahamas",
             "FSM": "Micronesia", "HKG": "Hong Kong", "MAC": "Macao", "PSE": "Palestina", "KNA": "San Cristóbal y Nieves",
             "LCA": "Santa Lucía", "VCT": "San Vicente y las Granadinas", "STP": "Santo Tomé y Príncipe", "MDA": "Moldavia",
-            "FRO": "Islas Feroe", "CYM": "Islas Caimán", "SVN": "Eslovenia", "BIH": "Bosnia y Herzegovina", "KHM": "Camboya"}
+            "FRO": "Islas Feroe", "KAZ": "Kazajistán", "CYM": "Islas Caimán", "SVN": "Eslovenia", "BIH": "Bosnia y Herzegovina", "KHM": "Camboya"}
 
 def flag(iso2):
     if not iso2 or len(iso2) != 2 or not iso2.isalpha():
