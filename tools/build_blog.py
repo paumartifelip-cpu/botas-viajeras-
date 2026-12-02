@@ -182,9 +182,9 @@ def country_page(c):
     o = [head(title, desc, path, ld, fotos[0][0] if fotos else None), '<main class="w">']
     o.append(f'<p class="crumbs"><a href="../index.html">Inicio</a> › <a href="index.html">Blog</a> › {E(c["name"])}</p>')
     o.append(f'<h1>{c["flag"]} Viajar a {E(c["name"])} con poco dinero</h1>')
-    o.append(f'<p class="crumbs" style="margin-top:0">Por <b>Michelle Cano Sánchez</b> (Botas Viajeras) · <a href="{YT}">canal de YouTube @botasviajeras</a></p>')
+    o.append(f'<p class="crumbs" style="margin-top:0">Por <b>Michelle</b> · Botas Viajeras · <a href="{YT}">canal de YouTube @botasviajeras</a></p>')
     o.append(f'<p class="lead"><b>Resumen:</b> {E(c["resumen"])}</p>')
-    o.append(f'<p>Hola, soy Michelle Cano Sánchez, de Botas Viajeras. En esta guía te cuento lo que vi en {E(c["name"])} y lo que te recomiendo si vas con poco dinero.{" Todo está en mis vídeos, más abajo." if v else ""}</p>')
+    o.append(f'<p>Hola, soy Michelle, de Botas Viajeras. En esta guía te cuento lo que vi en {E(c["name"])} y lo que te recomiendo si vas con poco dinero.{" Todo está en mis vídeos, más abajo." if v else ""}</p>')
     if fotos:
         o.append(f'<figure>{img(fotos[0][0], fotos[0][1], eager=True)}<figcaption>{E(fotos[0][1])}</figcaption></figure>')
     o.append(f'<div class="box">💡 {E(c["metafora"])}</div>')
@@ -242,7 +242,7 @@ def index_page():
     o = [head(title, desc, "blog/", ld), '<main class="w ww">']
     o.append('<p class="crumbs"><a href="../index.html">Inicio</a> › Blog</p>')
     o.append("<h1>Viajar por el mundo con poco dinero: guías fáciles</h1>")
-    o.append(f'<p class="crumbs" style="margin-top:0">Por <b>Michelle Cano Sánchez</b> (Botas Viajeras) · <a href="{YT}">canal de YouTube @botasviajeras</a></p><p class="lead">Hola, soy <b>Michelle Cano Sánchez</b>, de <b>Botas Viajeras</b>. He visitado <a href="paises-visitados.html">{VISITADOS_TOTAL} países</a> y aquí tienes guías de los que más conozco. En cada una te cuento qué ver primero, cuántos días ir, cuándo y cómo gastar poco. Todas tienen los vídeos reales de mi viaje.</p>')
+    o.append(f'<p class="crumbs" style="margin-top:0">Por <b>Michelle</b> · Botas Viajeras · <a href="{YT}">canal de YouTube @botasviajeras</a></p><p class="lead">Hola, soy <b>Michelle</b>, de <b>Botas Viajeras</b>. He visitado <a href="paises-visitados.html">{VISITADOS_TOTAL} países</a> y aquí tienes guías de los que más conozco. En cada una te cuento qué ver primero, cuántos días ir, cuándo y cómo gastar poco. Todas tienen los vídeos reales de mi viaje.</p>')
     o.append('<div class="box">💡 Piensa en este blog como en una caja de herramientas: abres el país que te interesa y tienes todo a mano.</div>')
     o.append('<h2>¿Por dónde empiezo?</h2><p>Si es tu primer viaje con poco dinero, estos son los lugares que te recomiendo para empezar, en orden:</p><ol class="places">')
     for s, why in START:
@@ -274,7 +274,7 @@ def paises_page():
     o = [head(title, desc, "blog/paises-visitados.html", ld, "botas-viajeras-mura-iglesia-romanica"), '<main class="w">']
     o.append('<p class="crumbs"><a href="../index.html">Inicio</a> › <a href="index.html">Blog</a> › Países visitados</p>')
     o.append(f"<h1>Los {VISITADOS_TOTAL} países que he visitado</h1>")
-    o.append(f'<p class="lead">Hola, soy <b>Michelle Cano Sánchez</b>, de <b>Botas Viajeras</b>. Con mochila, poco presupuesto y las mismas botas, he visitado <b>{VISITADOS_TOTAL} países</b> en cuatro continentes. Los que están en color tienen guía: toca para abrirla.</p>')
+    o.append(f'<p class="lead">Hola, soy <b>Michelle</b>, de <b>Botas Viajeras</b>. Con mochila, poco presupuesto y las mismas botas, he visitado <b>{VISITADOS_TOTAL} países</b> en cuatro continentes. Los que están en color tienen guía: toca para abrirla.</p>')
     o.append(f'<figure>{img("botas-viajeras-collage-viajes", "Collage de fotos de viajes de Botas Viajeras con amigos por el mundo", eager=True)}<figcaption>Algunos momentos de mis viajes: Islandia, Islas Feroe, Estambul, Belgrado, Londres y más.</figcaption></figure>')
     for cont, l in VISITADOS:
         o.append(f"<h2>{E(cont)} <small style='color:var(--mut);font-weight:400'>({len(l)})</small></h2><ul class='chips'>")
